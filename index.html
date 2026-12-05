@@ -52,6 +52,8 @@ select[multiple]{min-height:85px}
 .tree-home{display:block;text-align:start;padding:9px 10px;margin:7px 0;background:#e9f3ef;color:var(--teal-dark);font-weight:700}
 .tree-home span{margin-inline-end:5px}
 .meeting-button{margin-top:0;background:#ece8f7;color:#51397b}
+.tool-nav{margin-top:0;background:#f4f8f6;color:var(--teal-dark)}
+.tool-nav[aria-pressed=true]{background:#dbeee5;box-shadow:inset -3px 0 var(--teal)}
 #tree{flex:1;overflow:auto;scrollbar-width:thin}
 .tree-entry{display:flex;align-items:center;gap:2px}
 .tree-entry button{font-size:12px;line-height:1.5;padding:7px 5px}
@@ -99,9 +101,32 @@ select[multiple]{min-height:85px}
 .markdown h2,.markdown h3{margin:10px 0}
 .markdown pre,.compare{white-space:pre-wrap;overflow-wrap:anywhere}
 .markdown code,.markdown pre{background:#f2f6f5;border-radius:4px;padding:2px 4px}
+.tool-workspace{flex:1;min-width:0;overflow:auto;padding:clamp(14px,3vw,36px);background:#f8fbfa}
+.tool-header{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:10px;margin-bottom:16px}
+.tool-header h1{font-size:clamp(20px,4vw,29px);margin-bottom:7px}
+.tool-header p{margin-bottom:0}
+.tool-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.plan-notes{margin-bottom:16px;min-height:82px}
+.tool-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:white}
+.tool-table{border-collapse:collapse;width:100%;text-align:right;line-height:1.65;table-layout:auto}
+.tool-table th,.tool-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tool-table th{background:#e9f2ee;white-space:nowrap;font-weight:700}
+.tool-table tr:last-child td{border-bottom:0}
+.tool-workspace .tool-table td{padding:5px 6px}
+.tool-table input,.tool-table select,.tool-table textarea{width:100%;min-width:105px;background:#fbfdfc;padding:6px 7px}
+.tool-table input[type=date]{direction:ltr;min-width:125px}
+.tool-table input[aria-label="عنوان کار"],.tool-table textarea{min-width:150px}
+.tool-table textarea{display:block;min-height:36px}
+.tool-table td:last-child{white-space:nowrap}
+.markdown .tool-table td:last-child{white-space:normal}
+.tool-empty{color:var(--muted);padding:8px 0;margin:0}
+.ledger-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 16px}
+.ledger-totals div{display:grid;gap:7px;border:1px solid var(--line);padding:12px;background:white;border-radius:9px}
+.ledger-totals span{color:var(--muted);font-size:12px}
+.ledger-totals strong{font-size:16px}
 .links{border-top:1px solid var(--line);padding-block:12px}
 .status-pill{display:inline-block;padding:4px 8px;border-radius:7px;background:var(--lavender);color:var(--violet);font-size:11px}
-dialog{color:var(--ink);border:1px solid #b9ccc8;border-radius:14px;width:min(700px,calc(100% - 24px));max-height:calc(100% - 30px);padding:20px;box-shadow:0 16px 75px #123e3850}
+dialog{color:var(--ink);border:1px solid #b9ccc8;border-radius:14px;width:min(790px,calc(100% - 24px));max-height:calc(100% - 30px);padding:20px;box-shadow:0 16px 75px #123e3850}
 dialog::backdrop{background:#142e356b}
 .category-row{display:grid;gap:6px;grid-template-columns:1fr 1fr auto;align-items:center}
 .compare{margin:0;max-height:42vh;overflow:auto;font-family:Tahoma,"Segoe UI",sans-serif;font-size:12px;line-height:1.8;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px}
@@ -117,7 +142,8 @@ dialog::backdrop{background:#142e356b}
 @media(max-width:730px){.app-bar{flex-wrap:wrap;height:103px;gap:6px;padding:6px 9px}.brand{flex:1}.brand strong{font-size:13px}.brand small{font-size:10px}.brand-mark{width:31px;height:31px}.compact{display:inline-block;font-size:11px}.search-wrap{order:3;min-width:100%;max-width:none}.layout{height:calc(100dvh - 103px)}.navigation{display:none;position:fixed;z-index:4;inset:103px 0 0 auto;width:min(275px,82vw);box-shadow:0 8px 28px #153b3633}.navigation.open{display:flex}.detail{position:fixed;z-index:4;inset:103px auto 0 0;width:min(440px,100%);min-width:0;box-shadow:0 8px 28px #153b3644}.map-header{padding:10px 12px}.header-actions .quiet{font-size:11px;padding-inline:4px}.header-actions .primary{padding:7px 5px;font-size:11px}.header-actions .icon-button{min-width:27px}.guide{margin:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-</style><script type="module">const demoSuggest = (() => {
+</style><script type="module">const publishedPlans = [{"id":"training-network","title":"طرح توسعه آموزش و شبکه متخصصان راماج","category":"training","body":"## ویژه صنعت ساختمان، معماری و خدمات مهندسی\n\n## مقدمه و هدف\n\nراماج با هدف ارائه خدمات مهندسی، تبلیغاتی و توسعه بازار به شرکت‌های فعال در صنعت ساختمان، در نظر دارد مجموعه‌ای از دوره‌های آموزشی تخصصی و کاربردی را راه‌اندازی کند.\n\nهدف از برگزاری این دوره‌ها صرفاً آموزش و کسب درآمد آموزشی نیست؛ بلکه ایجاد شبکه‌ای از مدرسان، متخصصان و نیروهای مستعد است که بتوانند در اجرای پروژه‌های واقعی راماج مشارکت داشته باشند.\n\nدر فاز نخست، چهار دوره تخصصی و مکمل، متناسب با نیازهای صنعت ساختمان و اهداف تجاری راماج تعریف شده است.\n\n## ۱. تولید محتوای تبلیغاتی صنعت ساختمان\n\n**هدف**  \nمعرفی حرفه‌ای پروژه‌های ساختمانی، نمایش توانمندی شرکت‌ها و کمک به بازاریابی و فروش با استفاده از ابزارهای نوین تولید محتوا و هوش مصنوعی.\n\n**محورهای آموزشی**\n\n- تولید کلیپ‌های تبلیغاتی و مستند از مراحل ساخت و پیشرفت پروژه\n- تولید کلیپ‌های معرفی پروژه و فروش ساختمان\n- تولید محتوای تصویری و ویدئویی برای شبکه‌های اجتماعی\n- طراحی کاتالوگ و محتوای معرفی خدمات و توانمندی شرکت‌ها\n- استفاده از هوش مصنوعی در تولید و بهبود محتوای تبلیغاتی\n\n## ۲. کاربرد هوش مصنوعی در معماری و ساختمان\n\n**هدف**  \nافزایش سرعت، کیفیت و بهره‌وری فرآیندهای طراحی معماری و مهندسی با بهره‌گیری از فناوری‌های نوین و هوش مصنوعی.\n\n**محورهای آموزشی**\n\n- ایده‌پردازی و طراحی معماری، نما و دکوراسیون داخلی\n- بهبود کیفیت رندرها و پرزنتیشن پروژه‌ها\n- فناوری‌های پیشرفته مدل‌سازی سه‌بعدی و نقشه‌کشی\n- استفاده از هوش مصنوعی برای تسریع فرآیند طراحی\n- تولید انیمیشن و تصویرسازی معماری\n- بررسی و اعتبارسنجی خروجی‌های هوش مصنوعی\n\n## ۳. تدوین دفترچه‌های فنی و مدیریت پروژه‌های ساختمانی\n\n**هدف**  \nبهبود کیفیت مستندسازی، انتقال اطلاعات مهندسی، مدیریت هزینه‌ها و افزایش بهره‌وری در فرآیند اجرای پروژه‌های ساختمانی.\n\n**محورهای آموزشی**\n\n- طراحی و تدوین دفترچه‌های فنی و اجرایی\n- مستندسازی دیتیل‌های مهندسی و دستورالعمل‌های اجرا و نصب\n- ارائه تصویری و مرحله‌به‌مرحله فرآیندهای ساخت\n- متره، برآورد و کنترل هزینه‌های پروژه\n- برنامه‌ریزی، مدیریت و کنترل پروژه\n- استانداردسازی مستندات و گزارش‌های مهندسی\n- استفاده از هوش مصنوعی در تحلیل اطلاعات و تهیه مستندات فنی\n\n## ۴. مدیریت بازاریابی و فروش در صنعت ساختمان\n\n**هدف**  \nتربیت نیروهای متخصص برای توسعه بازار، جذب مشتری و افزایش فروش خدمات و پروژه‌های ساختمانی با استفاده از ابزارهای دیجیتال و روش‌های حرفه‌ای بازاریابی.\n\n**محورهای آموزشی**\n\n- مدیریت وب‌سایت و به‌روزرسانی نمونه‌کارها و خدمات شرکت\n- مدیریت شبکه‌های اجتماعی و برنامه‌ریزی انتشار محتوا\n- شناخت بازار، تحلیل رقبا و شناسایی مشتریان هدف\n- طراحی و مدیریت کمپین‌های بازاریابی\n- اصول مذاکره، فروش و جذب مشتریان سازمانی و شخصی\n- مدیریت ارتباط با مشتریان و پیگیری فرصت‌های فروش\n- تحلیل عملکرد تبلیغات و بازاریابی\n- کاربرد هوش مصنوعی در بازاریابی و فروش\n\n## مدل همکاری با مدرسان و هنرجویان\n\nمدرسان راماج علاوه بر فعالیت آموزشی، می‌توانند به‌عنوان متخصص و همکار حرفه‌ای در پروژه‌های واقعی شرکت مشارکت کنند.\n\nدوره‌ها تا حد امکان بر مبنای نیازهای واقعی صنعت ساختمان و پروژه‌های عملی طراحی خواهند شد. هنرجویان مستعد نیز پس از ارزیابی توانمندی‌هایشان، امکان همکاری حرفه‌ای و پروژه‌ای با راماج را خواهند داشت.\n\n## چشم‌انداز طرح\n\nایجاد یک چرخه پایدار میان آموزش، شناسایی استعدادها، اجرای پروژه‌های واقعی، توسعه خدمات و ایجاد درآمد.\n\nدر این ساختار، آموزش به‌عنوان یکی از ابزارهای توسعه نیروی انسانی، افزایش ظرفیت اجرایی و گسترش توانمندی‌های تجاری راماج عمل خواهد کرد."},{"id":"diagnostics-unit","title":"طرح تشکیل واحد عارضه‌یابی و بهبود بهره‌وری راماج","category":"diagnostics","body":"## شناسایی مشکلات، تحلیل زیان‌های اقتصادی و توسعه راهکارهای تخصصی در صنعت ساختمان\n\n## ۱. مقدمه و ضرورت تشکیل واحد\n\nبسیاری از شرکت‌های ساختمانی به دلیل ضعف در فرآیندهای طراحی، مدیریت، اجرا، انتقال اطلاعات و استفاده از فناوری، متحمل هزینه‌هایی می‌شوند که الزاماً قابل مشاهده یا اندازه‌گیری نیستند.\n\nدوباره‌کاری، اتلاف مصالح، تأخیر در اجرا، ناهماهنگی نیروها، اشتباهات مهندسی و ضعف در مستندسازی، نمونه‌هایی از عواملی هستند که موجب کاهش سودآوری شرکت‌ها می‌شوند.\n\nراماج در نظر دارد با تشکیل یک واحد تخصصی عارضه‌یابی، این مشکلات را شناسایی کرده، آثار اقتصادی آن‌ها را اندازه‌گیری کند و زمینه طراحی و ارائه راهکارهای مهندسی، مدیریتی و فناورانه را فراهم سازد.\n\n## ۲. اهداف اصلی\n\n- شناسایی مشکلات پنهان و آشکار شرکت‌های ساختمانی\n- کشف ریشه مشکلات و عوامل کاهش بهره‌وری\n- اندازه‌گیری زیان‌های مالی، زمانی و اجرایی\n- شناسایی ظرفیت کاهش هزینه‌ها و افزایش سودآوری\n- بررسی فرصت‌های استفاده از فناوری، نرم‌افزار و هوش مصنوعی\n- شناسایی نیازهای واقعی بازار برای توسعه محصولات و خدمات راماج\n- ایجاد بانک دانش تخصصی از مشکلات و نیازهای صنعت ساختمان\n\n## ۳. حوزه‌های عارضه‌یابی\n\n| حوزه | موضوعات مورد بررسی |\n| --- | --- |\n| طراحی و مهندسی | خطاهای طراحی، نقشه‌کشی، ناهماهنگی و اصلاحات مکرر |\n| اجرای ساختمان | دوباره‌کاری، اتلاف مصالح، خطاهای اجرایی و کیفیت ساخت |\n| مدیریت پروژه | تأخیر، برنامه‌ریزی، تخصیص منابع و هماهنگی نیروها |\n| مدیریت مالی | متره و برآورد، هزینه‌های پیش‌بینی‌نشده و انحراف از بودجه |\n| منابع انسانی | بهره‌وری نیروها، کمبود مهارت و تقسیم مسئولیت‌ها |\n| اطلاعات و مستندات | انتقال اطلاعات، دسترسی به نقشه‌ها و دستورالعمل‌های اجرایی |\n| فناوری | فرآیندهای دستی، نرم‌افزارها، اتوماسیون و هوش مصنوعی |\n| بازاریابی و فروش | فرصت‌های ازدست‌رفته، معرفی پروژه‌ها و جذب مشتری |\n\n## ۴. ساختار اولیه واحد\n\nاین واحد در فاز نخست با مدیریت مستقیم راماج و جذب دو نیروی تخصصی فعالیت خواهد کرد.\n\n### کارشناس تحقیق و تحلیل فرآیندهای ساختمانی\n\n**مأموریت**  \nاستخراج اطلاعات واقعی از محیط کار و شناسایی مشکلات و ناکارآمدی‌های موجود.\n\n**مسئولیت‌ها**\n\n- بازدید از پروژه‌ها و کارگاه‌های ساختمانی\n- مصاحبه با مدیران، مهندسان، پیمانکاران و نیروهای اجرایی\n- بررسی نقشه‌ها، گزارش‌ها و مستندات موجود\n- شناسایی فرآیندهای ناکارآمد و مشکلات تکرارشونده\n- جمع‌آوری شواهد، تصاویر و اطلاعات قابل استناد\n- بررسی علل احتمالی مشکلات و ثبت یافته‌ها\n\n**توانمندی‌های مورد نیاز**  \nشناخت صنعت ساختمان، تجربه اجرایی، قدرت مشاهده، مهارت مصاحبه، تحقیق و تحلیل مسئله.\n\n### کارشناس تحلیل داده و مستندسازی\n\n**مأموریت**  \nتبدیل اطلاعات پراکنده و یافته‌های میدانی به گزارش‌های تحلیلی، اقتصادی و قابل استفاده برای تصمیم‌گیری.\n\n**مسئولیت‌ها**\n\n- دسته‌بندی و ساختاریافته کردن اطلاعات\n- بررسی اعتبار و تکمیل داده‌های ناقص\n- تحلیل مالی، زمانی و اجرایی مشکلات\n- محاسبه یا برآورد هزینه‌های ناشی از ناکارآمدی‌ها\n- تهیه نمودارها، جداول و گزارش‌های مدیریتی\n- استفاده از ابزارهای هوش مصنوعی برای تحلیل و مستندسازی\n- ایجاد و توسعه بانک دانش راماج\n\n**توانمندی‌های مورد نیاز**  \nتفکر تحلیلی، تحلیل داده، محاسبات اقتصادی، گزارش‌نویسی، تحقیق و تسلط بر ابزارهای دیجیتال و هوش مصنوعی.\n\n### مدیریت واحد\n\nتعیین مسیر تحقیقات، ارزیابی یافته‌ها، اولویت‌بندی مشکلات، طراحی راهکارها و تصمیم‌گیری درباره توسعه محصولات و خدمات، بر عهده مدیریت راماج خواهد بود.\n\n## ۵. فرآیند انجام عارضه‌یابی\n\n1. شناخت شرکت، پروژه و فرآیندهای کاری\n2. جمع‌آوری اطلاعات از طریق مشاهده، مصاحبه و بررسی مستندات\n3. شناسایی و دسته‌بندی مشکلات\n4. بررسی ریشه‌ها و میزان تکرار مشکلات\n5. تحلیل آثار مالی، زمانی و اجرایی\n6. اولویت‌بندی مشکلات براساس اهمیت اقتصادی و اعتبار شواهد\n7. ارائه گزارش تحلیلی به مدیریت راماج\n8. طراحی راهکار و بررسی امکان‌سنجی اقتصادی\n9. ارزیابی نتایج پس از اجرای راهکار\n\n## ۶. استاندارد خروجی تحقیقات\n\nبرای هر عارضه شناسایی‌شده، یک پرونده مستقل با اطلاعات زیر تهیه خواهد شد:\n\n- عنوان و شرح دقیق مشکل\n- محل و فرآیند وقوع مشکل\n- شواهد و مستندات\n- علل احتمالی و ریشه‌ای\n- میزان و دفعات تکرار\n- هزینه مستقیم و غیرمستقیم\n- تأثیر بر زمان، کیفیت و ظرفیت اجرایی\n- ظرفیت بالقوه کاهش هزینه‌ها\n- میزان اطمینان به اطلاعات و محاسبات\n- اطلاعات تکمیلی مورد نیاز\n\nتمام برآوردها باید همراه با مبنای محاسبه و فرضیات ثبت شوند و اطلاعات قطعی از تخمین‌ها تفکیک شوند.\n\n## ۷. نمونه کاربردی\n\nفرض شود در یک پروژه ساختمانی، به دلیل ناهماهنگی نقشه‌های تأسیسات و معماری، بخشی از عملیات اجرایی به‌صورت مکرر تخریب و مجدداً اجرا می‌شود.\n\nکارشناس اول وظیفه دارد علت وقوع، دفعات تکرار و شواهد مشکل را استخراج کند.\n\nکارشناس دوم هزینه مصالح، نیروی انسانی، زمان ازدست‌رفته و سایر آثار اقتصادی را محاسبه کند.\n\nمدیریت راماج براساس این اطلاعات، امکان طراحی یک راهکار مهندسی، نرم‌افزاری یا مدیریتی را بررسی خواهد کرد.\n\n## ۸. مدل توسعه کسب‌وکار راماج\n\nعارضه‌یابی صرفاً یک خدمت مشاوره‌ای نیست؛ بلکه ابزاری برای کشف نیازهای واقعی بازار و شناسایی فرصت‌های تجاری است.\n\nاطلاعات حاصل از تحقیقات می‌تواند مبنای توسعه خدمات و محصولات زیر قرار گیرد:\n\n- خدمات مهندسی و مستندسازی\n- نرم‌افزارهای تخصصی صنعت ساختمان\n- راهکارهای مبتنی بر هوش مصنوعی\n- خدمات بهبود فرآیند و اتوماسیون\n- دوره‌های آموزشی تخصصی\n- خدمات تبلیغاتی، بازاریابی و فروش\n\nحتی در مواردی که تحقیقات به قرارداد تجاری منجر نمی‌شوند، دانش حاصل از آن‌ها باید در بانک دانش راماج حفظ شود.\n\n## ۹. برنامه آغاز فعالیت\n\nپیشنهاد می‌شود نخستین پروژه عارضه‌یابی به‌صورت آزمایشی در شرکت نیکابن انجام شود.\n\nاهداف این مرحله عبارت‌اند از:\n\n- ارزیابی عملکرد دو نیروی تخصصی\n- شناخت چالش‌های واقعی صنعت ساختمان\n- آزمایش روش‌های استخراج و تحلیل اطلاعات\n- تدوین قالب استاندارد گزارش‌های عارضه‌یابی\n- شناسایی نخستین فرصت‌های ارائه خدمات راماج\n- طراحی یک فرآیند قابل تکرار برای سایر شرکت‌های ساختمانی\n\n## ۱۰. چشم‌انداز واحد\n\nتبدیل واحد عارضه‌یابی راماج به مرکز تحقیقات، تحلیل اقتصادی و هوشمندی کسب‌وکار در صنعت ساختمان؛ مرکزی که بتواند نیازهای واقعی شرکت‌ها را شناسایی کرده و اطلاعات لازم برای طراحی راهکارها، توسعه محصولات و ایجاد فرصت‌های تجاری جدید را فراهم کند.\n\n**اصل بنیادین**  \nهر مشتری علاوه بر اینکه یک فرصت درآمدزایی است، منبعی برای کسب دانش، شناخت بازار و توسعه آینده راماج نیز محسوب می‌شود."}];
+const demoSuggest = (() => {
 const normalize = value => value.toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ');
 const words = value => new Set(normalize(value).match(/[\p{L}\p{N}]{3,}/gu) ?? []);
 const overlap = (a,b) => [...a].filter(word => b.has(word)).length;
@@ -164,7 +190,7 @@ return suggest;
     head:'sample',categoryRev:'sample',categories:[
       {id:'management',title:'مدیریت و برنامه‌ریزی',parent:null},
       {id:'projects',title:'پروژه‌ها',parent:null},
-      {id:'training',title:'آموزش',parent:null},
+      {id:'training',title:'آموزش و توسعه متخصصان',parent:null},
       {id:'templates',title:'الگوهای کاری',parent:'training'},
       {id:'meetings',title:'جلسات',parent:null},
       {id:'research',title:'تحقیقات',parent:null},
@@ -182,11 +208,32 @@ return suggest;
     Object.assign(doc,{updatedAt:null,deleted:false,rev:crypto.randomUUID()});
     seed.versions[doc.id] = [{doc,sha:doc.rev,date:null,author:'نمونه',message:'قالب اولیه'}];
   }
+  const published = typeof publishedPlans === 'undefined' ? [] : publishedPlans;
+  function addPublishedPlans(state) {
+    if (!published.length || state.publishedVersion >= 1) return state;
+    if (!state.categories.some(item => item.id === 'diagnostics')) {
+      state.categories.push({id:'diagnostics',title:'عارضه‌یابی و بهبود بهره‌وری',parent:state.categories.some(item => item.id === 'research') ? 'research' : null});
+    }
+    if (!state.categories.some(item => item.id === 'training')) {
+      state.categories.push({id:'training',title:'آموزش و توسعه متخصصان',parent:null});
+    }
+    const training = state.categories.find(item => item.id === 'training');
+    if (training.title === 'آموزش') training.title = 'آموزش و توسعه متخصصان';
+    for (const plan of published) {
+      if (state.docs.some(doc => doc.id === plan.id)) continue;
+      const doc = {...plan,related:[],status:'draft',deleted:false,updatedAt:null,rev:plan.id+'-v1'};
+      state.docs.push(doc);
+      state.versions[doc.id] = [{doc,sha:doc.rev,date:null,author:'راماج',message:'افزودن طرح اولیه'}];
+    }
+    state.publishedVersion = 1;
+    write(state);
+    return state;
+  }
   const proposals = new Map();
   const fail = text => { throw new Error(text); };
   const load = () => {
     const stored = localStorage.getItem(key);
-    return stored ? JSON.parse(stored) : structuredClone(seed);
+    return addPublishedPlans(stored ? JSON.parse(stored) : structuredClone(seed));
   };
   const write = state => localStorage.setItem(key,JSON.stringify(state));
   function save(state,input,id,message) {
@@ -271,6 +318,255 @@ return suggest;
   };
 })();
 
+(() => {
+  const planKey = 'ramach-work-plan-v1';
+  const ledgerKey = 'ramach-ledger-v1';
+  const formatter = new Intl.NumberFormat('fa-IR');
+  const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format(new Date());
+  const currency = amount => formatter.format(amount)+' تومان';
+  const shortDate = new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeZone:'UTC'});
+  const dateLabel = date => shortDate.format(new Date(date+'T00:00:00Z'));
+  const status = {todo:'در انتظار',doing:'در حال انجام',blocked:'متوقف',done:'انجام شد'};
+  const types = {income:'دریافت',expense:'پرداخت'};
+
+  const readPlan = () => JSON.parse(localStorage.getItem(planKey) ?? '{"notes":"","tasks":[]}');
+  const readLedger = () => JSON.parse(localStorage.getItem(ledgerKey) ?? '[]');
+  const write = (key,value) => localStorage.setItem(key,JSON.stringify(value));
+
+  function normalizeAmount(value) {
+    const digits = value.trim()
+      .replace(/[۰-۹]/g,digit => String(digit.charCodeAt(0)-0x06f0))
+      .replace(/[٠-٩]/g,digit => String(digit.charCodeAt(0)-0x0660))
+      .replace(/[٬,]/g,'');
+    const amount = Number(digits);
+    return /^\d+$/.test(digits) && Number.isSafeInteger(amount) && amount > 0 ? amount : null;
+  }
+
+  const newTask = () => {
+    const updatedAt = new Date().toISOString();
+    return {id:crypto.randomUUID(),title:'',owner:'',due:'',status:'todo',details:'',createdAt:updatedAt,updatedAt};
+  };
+
+  function editTask(id,patch) {
+    const plan = readPlan();
+    const task = plan.tasks.find(item => item.id === id);
+    if (!task) throw Error('این ردیف دیگر در برنامه وجود ندارد.');
+    Object.assign(task,patch,{updatedAt:new Date().toISOString()});
+    write(planKey,plan);
+  }
+
+  function changeNotes(notes) {
+    const plan = readPlan();
+    write(planKey,{...plan,notes});
+  }
+
+  function ledgerTotals(entries) {
+    const income = entries.filter(item => item.type === 'income').reduce((sum,item) => sum+BigInt(item.amount),0n);
+    const expense = entries.filter(item => item.type === 'expense').reduce((sum,item) => sum+BigInt(item.amount),0n);
+    return {income,expense,balance:income-expense};
+  }
+
+  function saveEntry(input,id) {
+    const value = normalizeAmount(input.amount);
+    if (!Object.hasOwn(types,input.type) || !value || !input.title.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(input.date)) {
+      throw Error('نوع، تاریخ، شرح و مبلغ صحیح را وارد کنید.');
+    }
+    const entry = {id:id ?? crypto.randomUUID(),type:input.type,title:input.title.trim(),date:input.date,amount:value};
+    const entries = readLedger();
+    if (id && !entries.some(item => item.id === id)) throw Error('این ثبت دیگر وجود ندارد.');
+    write(ledgerKey,id ? entries.map(item => item.id === id ? entry : item) : [...entries,entry]);
+    return entry;
+  }
+
+  function exportEntries(entries) {
+    const escape = value => {
+      const text = String(value);
+      const safe = /^[=+\-@\t\r\n]/.test(text) ? "'"+text : text;
+      return '"'+safe.replace(/"/g,'""')+'"';
+    };
+    const rows = [['تاریخ','نوع','شرح','مبلغ (تومان)'],...entries.map(item => [item.date,types[item.type],item.title,item.amount])];
+    const file = new Blob(['\ufeff'+rows.map(row => row.map(escape).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'ramach-accounting.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  }
+
+  function mount(view,host,ui) {
+    const {el,button,field,option,dialog,message,attempt} = ui;
+    const actions = el('div','','tool-actions');
+    let focusId;
+    let filter = 'all';
+
+    function toolHeader(title,description) {
+      const header = el('header','','tool-header');
+      const copy = el('div');
+      copy.append(el('h1',title),el('p',description,'soft'));
+      header.append(copy,actions);
+      return header;
+    }
+
+    function makeTable(columns) {
+      const wrap = el('div','','tool-table-wrap');
+      const table = el('table','','tool-table');
+      const header = el('tr');
+      for (const label of columns) {
+        const cell = el('th',label);
+        cell.scope = 'col';
+        header.append(cell);
+      }
+      const head = el('thead');
+      const body = el('tbody');
+      head.append(header);
+      table.append(head,body);
+      wrap.append(table);
+      return {wrap,body};
+    }
+
+    function selectFrom(values,selected) {
+      const element = el('select');
+      for (const [key,label] of Object.entries(values)) element.append(option(key,label,key === selected));
+      return element;
+    }
+
+    function planView() {
+      const plan = readPlan();
+      host.replaceChildren(toolHeader('برنامه کاری','یادداشت برنامه و کارها در همین مرورگر ذخیره می‌شوند.'));
+      actions.replaceChildren(button('＋ افزودن کار',event => attempt(async () => {
+        const current = readPlan();
+        const item = newTask();
+        write(planKey,{...current,tasks:[...current.tasks,item]});
+        focusId = item.id;
+        planView();
+      },event.currentTarget),'primary'));
+      const notes = el('textarea','','plan-notes');
+      notes.rows = 3;
+      notes.maxLength = 15000;
+      notes.placeholder = 'مثلاً اولویت‌ها، هماهنگی‌ها یا تصمیم‌های این هفته';
+      field(host,'یادداشت برنامه',notes,'notes',plan.notes);
+      notes.oninput = () => attempt(() => changeNotes(notes.value));
+      const {wrap,body} = makeTable(['کار','مسئول','مهلت','وضعیت','توضیح','عملیات']);
+      if (!plan.tasks.length) host.append(el('p','هنوز کاری ثبت نشده است.','tool-empty'));
+      host.append(wrap);
+      for (const item of plan.tasks) {
+        const row = el('tr');
+        function cell(key,label,control) {
+          const td = el('td');
+          control.value = item[key];
+          control.setAttribute('aria-label',label);
+          control.oninput = () => attempt(() => editTask(item.id,{[key]:control.value.trim()}));
+          td.append(control);
+          row.append(td);
+          return control;
+        }
+        const title = cell('title','عنوان کار',el('input'));
+        title.placeholder = 'عنوان کار';
+        title.maxLength = 240;
+        const owner = cell('owner','مسئول',el('input'));
+        owner.maxLength = 120;
+        const due = el('input');
+        due.type = 'date';
+        cell('due','مهلت',due);
+        cell('status','وضعیت',selectFrom(status,item.status));
+        const details = cell('details','توضیح کار',el('textarea'));
+        details.rows = 1;
+        details.maxLength = 2400;
+        const controls = el('td');
+        const remove = button('حذف',event => attempt(async () => {
+          if (!window.confirm('این کار از برنامه حذف شود؟')) return;
+          const current = readPlan();
+          write(planKey,{...current,tasks:current.tasks.filter(task => task.id !== item.id)});
+          planView();
+        },event.currentTarget),'quiet danger');
+        remove.setAttribute('aria-label','حذف '+(item.title || 'کار بدون عنوان'));
+        controls.append(remove);
+        row.append(controls);
+        body.append(row);
+        if (focusId === item.id) title.focus();
+      }
+      focusId = null;
+    }
+
+    function entryForm(existing) {
+      const modal = dialog(existing ? 'ویرایش ثبت مالی' : 'ثبت دریافت یا پرداخت');
+      const form = el('form');
+      const type = selectFrom(types,existing?.type ?? 'income');
+      field(form,'نوع ثبت',type,'type');
+      const date = el('input');
+      date.type = 'date';
+      date.required = true;
+      field(form,'تاریخ',date,'date',existing?.date ?? today());
+      const title = el('input');
+      title.required = true;
+      title.maxLength = 240;
+      field(form,'شرح',title,'title',existing?.title ?? '');
+      const amount = el('input');
+      amount.inputMode = 'numeric';
+      amount.required = true;
+      amount.maxLength = 24;
+      field(form,'مبلغ (تومان)',amount,'amount',existing?.amount ?? '');
+      const error = el('p','','error');
+      error.setAttribute('role','alert');
+      const submit = el('button','ذخیره ثبت','primary');
+      form.append(error,submit);
+      modal.append(form);
+      form.onsubmit = event => {
+        event.preventDefault();
+        try {
+          saveEntry(Object.fromEntries(new FormData(form)),existing?.id);
+          form.closest('dialog').close();
+          ledgerView();
+          message('ثبت مالی ذخیره شد.');
+        } catch (caught) { error.textContent = caught.message; }
+      };
+    }
+
+    function ledgerView() {
+      const entries = readLedger();
+      const totals = ledgerTotals(entries);
+      host.replaceChildren(toolHeader('حسابداری راماج','دفتر ساده دریافت و پرداخت. اطلاعات در همین مرورگر ذخیره می‌شوند.'));
+      actions.replaceChildren(button('＋ ثبت جدید',() => entryForm(null),'primary'));
+      if (entries.length) actions.append(button('خروجی CSV',() => exportEntries(entries)));
+      const cards = el('div','','ledger-totals');
+      for (const [label,value] of [['جمع دریافت‌ها',totals.income],['جمع پرداخت‌ها',totals.expense],['خالص دریافت و پرداخت',totals.balance]]) {
+        const metric = el('div');
+        metric.append(el('span',label),el('strong',currency(value)));
+        cards.append(metric);
+      }
+      host.append(cards);
+      const filterControl = selectFrom({all:'همه ثبت‌ها',...types},filter);
+      filterControl.setAttribute('aria-label','فیلتر ثبت‌ها');
+      filterControl.onchange = () => { filter = filterControl.value; ledgerView(); };
+      const bar = el('div','','tool-actions');
+      bar.append(filterControl);
+      host.append(bar);
+      const {wrap,body} = makeTable(['تاریخ','نوع','شرح','مبلغ (تومان)','عملیات']);
+      const visible = entries.filter(item => filter === 'all' || item.type === filter).sort((a,b) => b.date.localeCompare(a.date));
+      for (const item of visible) {
+        const row = el('tr');
+        for (const value of [dateLabel(item.date),types[item.type],item.title,formatter.format(item.amount)]) row.append(el('td',value));
+        const buttons = el('td');
+        buttons.append(button('ویرایش',() => entryForm(item),'quiet'),button('حذف',event => attempt(async () => {
+          if (!window.confirm('این ثبت مالی حذف شود؟')) return;
+          write(ledgerKey,readLedger().filter(entry => entry.id !== item.id));
+          ledgerView();
+        },event.currentTarget),'quiet danger'));
+        row.append(buttons);
+        body.append(row);
+      }
+      if (!visible.length) host.append(el('p',entries.length ? 'برای این فیلتر ثبتی وجود ندارد.' : 'هنوز دریافت یا پرداختی ثبت نشده است.','tool-empty'));
+      host.append(wrap);
+    }
+
+    if (view === 'plan') planView();
+    else if (view === 'accounting') ledgerView();
+  }
+
+  window.ramachTools = {mount,readPlan,readLedger,newTask,editTask,changeNotes,saveEntry,ledgerTotals,normalizeAmount};
+})();
+
 const get = id => document.getElementById(id);
 const fa = new Intl.NumberFormat('fa-IR');
 const dateFormat = new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tehran'});
@@ -290,6 +586,7 @@ const documentById = id => state.docs.find(doc => doc.id === id);
 const categoryById = id => state.categories.find(item => item.id === id);
 const living = () => state.docs.filter(doc => !doc.deleted);
 const canEdit = () => user?.role !== 'viewer';
+let activeTool = null;
 
 function el(tag,label='',className='') {
   const node = document.createElement(tag);
@@ -354,11 +651,13 @@ async function openWorkspace() {
   get('login').hidden = true;
   get('workspace').hidden = false;
   get('role').textContent = user.pages ? 'ذخیره در این مرورگر' : roleLabels[user.role]+' · '+user.name;
-  get('session-source').textContent = user.pages ? 'دموی عمومی با داده نمونه' : user.demo ? 'نسخه محلی' : 'مخزن خصوصی GitHub';
+  get('session-source').textContent = user.pages ? 'نسخه عمومی' : user.demo ? 'نسخه محلی' : 'مخزن خصوصی GitHub';
   get('logout').hidden = Boolean(user.pages);
   get('new-doc').hidden = get('assistant-open').hidden = get('trash').hidden = !canEdit();
   get('category-settings').hidden = user.role !== 'admin';
+  get('work-plan').hidden = get('accounting').hidden = !user.pages;
   await refresh();
+  openPublicLink();
 }
 
 async function refresh(force=false) {
@@ -370,7 +669,7 @@ async function refresh(force=false) {
   }
   renderTree();
   renderGraph(true);
-  renderDetail();
+  if (!activeTool) renderDetail();
 }
 
 function mayNavigate() {
@@ -406,8 +705,10 @@ function pathToCategory(id) {
 
 function navigate(category=null,doc=null) {
   if (!mayNavigate()) return;
+  closeTools();
   selectedCategory = category;
   selectedDocument = doc;
+  if (user.pages) history.replaceState(null,'',doc ? '#doc='+encodeURIComponent(doc) : location.pathname+location.search);
   detailMode = doc ? 'read' : category ? 'category' : 'closed';
   for (const item of pathToCategory(category)) expanded.add(item.id);
   get('navigation').classList.remove('open');
@@ -418,6 +719,37 @@ function navigate(category=null,doc=null) {
 
 function openDocument(doc) {
   if (doc) navigate(doc.category,doc.id);
+}
+
+function openTool(view) {
+  if (!user?.pages || !mayNavigate()) return;
+  activeTool = view;
+  get('navigation').classList.remove('open');
+  get('detail').hidden = true;
+  document.querySelector('.map').hidden = true;
+  const workspace = get('tool-workspace');
+  workspace.hidden = false;
+  history.replaceState(null,'','#'+view);
+  for (const id of ['work-plan','accounting']) get(id).setAttribute('aria-pressed',String(id === (view === 'plan' ? 'work-plan' : view)));
+  try { window.ramachTools.mount(view,workspace,{el,button,field,option,dialog,message,attempt}); }
+  catch (error) { workspace.replaceChildren(el('p',error.message,'error')); }
+}
+
+function closeTools() {
+  activeTool = null;
+  get('tool-workspace').hidden = true;
+  document.querySelector('.map').hidden = false;
+  for (const id of ['work-plan','accounting']) get(id).setAttribute('aria-pressed','false');
+}
+
+function openPublicLink() {
+  if (!user?.pages) return;
+  const link = location.hash.slice(1);
+  if (link === 'plan' || link === 'accounting') openTool(link);
+  else if (link.startsWith('doc=')) {
+    const doc = documentById(link.slice(4));
+    if (doc && !doc.deleted) openDocument(doc);
+  }
 }
 
 function renderTree() {
@@ -637,7 +969,10 @@ function markdown(text) {
   let list;
   let code;
   let paragraph;
-  for (const line of text.split('\n')) {
+  const lines = text.split('\n');
+  const splitCells = line => line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(value => value.trim());
+  for (let index=0; index<lines.length; index++) {
+    const line = lines[index];
     if (/^\x60{3}/.test(line)) {
       if (code) { output.append(el('pre',code.join('\n'))); code = null; }
       else code = [];
@@ -645,6 +980,35 @@ function markdown(text) {
       continue;
     }
     if (code) { code.push(line); continue; }
+    const separator = lines[index+1] ?? '';
+    if (line.includes('|') && separator.includes('|') && splitCells(separator).every(cell => /^:?-{3,}:?$/.test(cell))) {
+      const wrap = el('div','','tool-table-wrap');
+      const table = el('table','','tool-table');
+      const head = el('thead');
+      const body = el('tbody');
+      const headings = splitCells(line);
+      function appendRow(container,cells,tag) {
+        const row = el('tr');
+        for (const value of cells) {
+          const cell = el(tag);
+          if (tag === 'th') cell.scope = 'col';
+          inlineText(cell,value);
+          row.append(cell);
+        }
+        container.append(row);
+      }
+      appendRow(head,headings,'th');
+      index++;
+      while (lines[index+1]?.includes('|')) {
+        const cells = splitCells(lines[++index]);
+        appendRow(body,headings.map((_,column) => cells[column] ?? ''),'td');
+      }
+      table.append(head,body);
+      wrap.append(table);
+      output.append(wrap);
+      list = paragraph = null;
+      continue;
+    }
     const heading = /^(#{1,6})\s+(.+)$/.exec(line);
     const item = /^\s*([-*]|\d+\.)\s+(.+)$/.exec(line);
     if (item) {
@@ -734,6 +1098,7 @@ function renderDetail() {
     else tools.append(button('ویرایش',() => { detailMode = 'edit'; renderDetail(); }),button('انتقال به سطل',() => removeDocument(doc),'outline danger'));
   }
   tools.append(button('تاریخچه',event => attempt(() => historyDialog(doc),event.currentTarget)));
+  if (doc.body.length > 2000) tools.append(button('نمای مطالعه',() => dialog(doc.title).append(markdown(doc.body))));
   panel.append(tools,markdown(doc.body||'این سند هنوز متن ندارد.'));
   const related = living().filter(item => doc.related.includes(item.id) || item.related.includes(doc.id));
   if (related.length) {
@@ -768,6 +1133,7 @@ function categoryField(form,current,label='دسته') {
 
 function newDocument(meeting=false) {
   if (!mayNavigate()) return;
+  closeTools();
   creatingMeeting = meeting === true;
   selectedDocument = null;
   detailMode = 'edit';
@@ -1089,8 +1455,12 @@ document.addEventListener('keydown',event => {
 });
 window.addEventListener('beforeunload',event => { if (dirty) event.preventDefault(); });
 get('new-doc').onclick = newDocument;
+get('work-plan').onclick = () => openTool('plan');
+get('accounting').onclick = () => openTool('accounting');
 get('meeting-memory').onclick = () => {
   if (!mayNavigate()) return;
+  closeTools();
+  if (user.pages) history.replaceState(null,'',location.pathname+location.search);
   selectedDocument = null;
   selectedCategory = null;
   detailMode = 'meetings';
@@ -1106,6 +1476,7 @@ get('category-settings').onclick = () => { if (mayNavigate()) categoriesDialog()
 get('assistant-open').onclick = () => { if (mayNavigate()) assistantDialog(); };
 get('refresh').onclick = event => { if (mayNavigate()) void attempt(async () => { await refresh(true); message('داده‌ها تازه‌سازی شدند.'); },event.currentTarget); };
 get('logout').onclick = event => { if (mayNavigate()) void attempt(async () => { await api('logout','POST',{}); showLogin(); },event.currentTarget); };
+window.addEventListener('hashchange',openPublicLink);
 
 try { await openWorkspace(); }
 catch (error) { if (user) message(error.message,true); else showLogin(); }
@@ -1146,6 +1517,8 @@ guideLink.onclick=()=>{ const guide=document.getElementById('pages-guide'); dial
       <div class="side-title"><h2>ساختار دانش</h2><button id="category-settings" type="button" class="icon-button" title="مدیریت دسته‌ها" aria-label="مدیریت دسته‌ها">⚙</button></div>
       <button id="tree-home" class="tree-home" type="button"><span aria-hidden="true">◇</span> همه بخش‌ها</button>
       <button id="meeting-memory" class="tree-home meeting-button" type="button"><span aria-hidden="true">◷</span> حافظه جلسات</button>
+      <button id="work-plan" class="tree-home tool-nav" type="button" hidden><span aria-hidden="true">▤</span> برنامه کاری</button>
+      <button id="accounting" class="tree-home tool-nav" type="button" hidden><span aria-hidden="true">◈</span> حسابداری راماج</button>
       <nav id="tree" aria-label="دسته‌ها و اسناد"></nav>
       <div class="side-bottom">
         <button id="trash" type="button" class="quiet">سطل بازیافت</button>
@@ -1168,10 +1541,11 @@ guideLink.onclick=()=>{ const guide=document.getElementById('pages-guide'); dial
       </div>
       <footer class="map-footer"><span><i></i> دسته <i class="document-dot"></i> سند <i class="related-dot"></i> ارتباط سند</span><span id="counts"></span></footer>
     </main>
+    <main id="tool-workspace" class="tool-workspace" hidden></main>
     <aside id="detail" class="detail" aria-label="جزئیات" hidden></aside>
   </div>
 </div>
 <dialog id="modal"><div id="modal-content"></div></dialog>
 <div id="notice" role="status" hidden></div>
-<section class="guide" id="pages-guide" hidden><h2>راهنمای نسخه عمومی</h2><p>از نقشه و جست‌وجو برای یافتن اسناد نمونه استفاده کنید. برای ساخت یا ویرایش از «سند جدید» و برای ثبت صورت‌جلسه از «حافظه جلسات» استفاده کنید. تاریخچه، ارائه پیشنهاد محلی و بازگردانی در همین مرورگر کار می‌کنند.</p><p>داده‌های این نسخه نمونه‌اند. اسناد و تغییرات در حافظه مرورگر شما می‌مانند. برای کار تیمی و نگه‌داری گزارش‌های واقعی از نصب خصوصی استفاده کنید.</p></section></body>
+<section class="guide" id="pages-guide" hidden><h2>راهنمای نسخه عمومی</h2><p>از نقشه و جست‌وجو برای یافتن طرح‌ها استفاده کنید. برای ثبت صورت‌جلسه از «حافظه جلسات» و برای ثبت و پیگیری کارها از «برنامه کاری» استفاده کنید. «حسابداری راماج» دفتر دریافت و پرداخت با خروجی CSV است.</p><p>ویرایش‌ها، کارها و ثبت‌های مالی در همین مرورگر ذخیره می‌شوند. برای دسترسی مشترک به اطلاعات سازمانی از نصب خصوصی استفاده کنید.</p></section></body>
 </html>
