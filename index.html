@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هاب دانش راماج</title><style>:root{color-scheme:light;--ink:#192d32;--muted:#546971;--line:#d9e3e4;--surface:#fff;--paper:#f3f7f6;--teal:#11695e;--teal-dark:#0b5148;--lavender:#ede8f8;--violet:#644792;--warm:#aa731d;--error:#a1323c;font-family:Tahoma,"Segoe UI",Arial,sans-serif;font-size:14px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+a{color:var(--teal-dark)}
+h1,h2,h3,p{margin-top:0}
+p{line-height:1.85}
+button,.quiet{background:transparent;border:0;border-radius:8px}
+button:hover,.quiet:hover{background:#e9f1ef}
+.primary{padding:10px 15px;background:var(--teal);color:white;border:1px solid var(--teal);white-space:nowrap;font-weight:700}
+.primary:hover{background:var(--teal-dark)}
+.quiet{padding:8px 9px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.icon-button{border:1px solid var(--line);min-width:34px;height:34px;font-size:18px;background:white;padding:0 6px}
+.error,.danger{color:var(--error)}
+.soft{color:var(--muted)}
+.login{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 30% 20%,#e4f3ed 0,transparent 50%),var(--paper)}
+.login-card{width:min(100%,390px);background:white;padding:34px;border:1px solid var(--line);border-radius:19px;box-shadow:0 20px 60px #21413912}
+.login-card h1{margin:18px 0 8px}
+.login-card p{color:var(--muted)}
+form{display:grid;gap:13px}
+label{display:grid;gap:6px;font-weight:700}
+input,textarea,select{border:1px solid #cbd9db;padding:10px 11px;border-radius:8px;min-width:0;color:var(--ink);background:white}
+textarea{width:100%;line-height:1.8;resize:vertical}
+select[multiple]{min-height:85px}
+.app-bar{height:68px;background:var(--surface);display:flex;align-items:center;gap:20px;padding:0 22px;border-bottom:1px solid var(--line);position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:10px;min-width:208px}
+.brand strong{display:block;font-size:16px}
+.brand small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.brand-mark{background:#123c39;color:#e0f7ea;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:26px;line-height:1;font-weight:700;flex:none}
+.search-wrap{position:relative;max-width:460px;flex:1}
+.search{display:flex;align-items:center;gap:9px;padding:0 11px;background:var(--paper);border:1px solid var(--line);border-radius:9px;color:var(--muted)}
+.search span{font-size:23px}
+.search input{border:0;background:transparent;width:100%;padding:10px 0;outline:none}
+.search kbd{border:1px solid var(--line);padding:1px 6px;border-radius:4px;font-size:12px}
+.search-results{position:absolute;inset:calc(100% + 4px) 0 auto;max-height:min(55vh,410px);overflow:auto;background:white;box-shadow:0 10px 30px #16342920;border:1px solid var(--line);border-radius:10px;padding:6px;z-index:6}
+.search-results button,.list-button{display:block;text-align:start;padding:9px;width:100%;line-height:1.6}
+.header-actions{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+.compact{display:none}
+.layout{display:flex;height:calc(100dvh - 68px)}
+.navigation{width:238px;flex:none;display:flex;flex-direction:column;background:var(--surface);border-inline-end:1px solid var(--line);padding:15px 12px 9px;min-height:0}
+.side-title,.side-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 5px}
+.side-title h2{font-size:13px;margin:0}
+.side-title .icon-button{border:0;font-size:16px}
+.tree-home{display:block;text-align:start;padding:9px 10px;margin:7px 0;background:#e9f3ef;color:var(--teal-dark);font-weight:700}
+.tree-home span{margin-inline-end:5px}
+.meeting-button{margin-top:0;background:#ece8f7;color:#51397b}
+#tree{flex:1;overflow:auto;scrollbar-width:thin}
+.tree-entry{display:flex;align-items:center;gap:2px}
+.tree-entry button{font-size:12px;line-height:1.5;padding:7px 5px}
+.tree-entry .toggle{min-width:24px}
+.tree-entry .node-label{text-align:start;flex:1}
+.tree-entry.is-selected .node-label{background:#e5f1eb;color:var(--teal-dark);font-weight:700}
+.tree-children{margin-inline-start:14px;border-inline-start:1px solid var(--line);padding-inline-start:3px}
+.tree-doc{font-size:12px;color:var(--violet);padding:6px 5px;text-align:start;width:100%;line-height:1.55}
+.side-bottom{border-top:1px solid var(--line);padding-top:5px;color:var(--muted);font-size:11px}
+.map{display:flex;flex-direction:column;min-width:0;flex:1;min-height:0;background:#f8fbfa}
+.map-header{padding:16px 22px 13px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.map-header h1{font-size:clamp(18px,2vw,25px);margin:5px 0 0}
+#map-path{color:var(--muted);font-size:12px;min-height:17px}
+#map-path button{color:var(--teal);padding:0}
+.assistant-button{background:#ede9f8;color:#51397b;border:1px solid #ded5f1;padding:8px 11px;font-weight:700;white-space:nowrap}
+.assistant-button:hover{background:#dfd5f3}
+.viewport{flex:1;min-height:190px;overflow:hidden;position:relative;background-color:#eff5f2;background-image:radial-gradient(#b3c8c2 0.75px,transparent 0.75px);background-size:19px 19px;touch-action:none;cursor:grab;border-block:1px solid #dce8e3;direction:ltr}
+.viewport.dragging{cursor:grabbing}
+.graph{position:absolute;left:0;top:0;transform-origin:0 0}
+.edges{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.edges path{fill:none;stroke:#9ebeb2;stroke-width:1.45}
+.edges path.cross{stroke:#9477bb;stroke-dasharray:5 4;stroke-width:2}
+.graph-node{position:absolute;display:flex;gap:8px;align-items:center;justify-content:flex-start;padding:7px 9px;text-align:start;border:1px solid #c4d9d0;background:#fffefa;box-shadow:0 3px 6px #37584d10;border-radius:10px;direction:rtl;font-size:14px;line-height:1.55;overflow:hidden}
+.graph-node:hover,.graph-node.selected{background:#dceee5;border-color:#73a897}
+.graph-node i,.map-footer i{display:inline-block;height:8px;width:8px;border-radius:50%;background:#42927d;flex:none}
+.graph-node.doc i,.map-footer .document-dot{background:#8669ae}
+.map-footer .related-dot{width:10px;height:0;border-block-start:2px dashed #8669ae;border-radius:0}
+.graph-node.doc{border-color:#dcd0eb;background:#fcfaff}
+.graph-node.doc:hover,.graph-node.doc.selected{background:#ede5f7;border-color:#ab93c8}
+.graph-node strong{font-size:14px}
+.graph-node.center{justify-content:center;text-align:center;background:#123e38;color:#fffdf4;border:1px solid #20554d;box-shadow:0 8px 16px #153e3630}
+.graph-node.center strong{font-size:19px}
+.map-controls{position:absolute;z-index:1;left:16px;bottom:15px;background:white;border:1px solid var(--line);box-shadow:0 3px 10px #21413915;border-radius:8px;display:flex;align-items:center;direction:ltr;cursor:default}
+.map-controls button{width:32px;height:32px;font-size:17px}
+.map-controls output{width:46px;text-align:center;font-size:11px;color:var(--muted)}
+.map-footer{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:10px 16px;color:var(--muted);font-size:11px}
+.map-footer i{margin-inline:5px 2px}
+.detail{padding:16px;width:min(40%,430px);min-width:310px;flex:none;background:white;border-inline-start:1px solid var(--line);overflow:auto}
+.detail-head{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:14px}
+.detail-head h2{font-size:20px;line-height:1.65;margin:0;overflow-wrap:anywhere}
+.detail-head small{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-block:10px}
+.outline{border:1px solid var(--line);padding:7px 9px;background:white}
+.markdown{border-top:1px solid var(--line);padding-block:16px;line-height:1.9;overflow-wrap:anywhere}
+.markdown h2,.markdown h3{margin:10px 0}
+.markdown pre,.compare{white-space:pre-wrap;overflow-wrap:anywhere}
+.markdown code,.markdown pre{background:#f2f6f5;border-radius:4px;padding:2px 4px}
+.links{border-top:1px solid var(--line);padding-block:12px}
+.status-pill{display:inline-block;padding:4px 8px;border-radius:7px;background:var(--lavender);color:var(--violet);font-size:11px}
+dialog{color:var(--ink);border:1px solid #b9ccc8;border-radius:14px;width:min(700px,calc(100% - 24px));max-height:calc(100% - 30px);padding:20px;box-shadow:0 16px 75px #123e3850}
+dialog::backdrop{background:#142e356b}
+.category-row{display:grid;gap:6px;grid-template-columns:1fr 1fr auto;align-items:center}
+.compare{margin:0;max-height:42vh;overflow:auto;font-family:Tahoma,"Segoe UI",sans-serif;font-size:12px;line-height:1.8;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px}
+.compare span{display:block;padding:0 6px}
+.compare .added{background:#e0f2e5;color:#245f36}
+.compare .removed{background:#f9e7e9;color:#89323b}
+.compare .version-label{font-weight:bold}
+#notice{position:fixed;bottom:16px;right:16px;z-index:9;max-width:calc(100% - 32px);padding:12px 16px;background:#163e38;color:white;border-radius:9px;box-shadow:0 6px 18px #163e3844}
+#notice.bad{background:#86333c}
+.guide{max-width:820px;margin:28px auto;padding:24px;background:white;border:1px solid var(--line);border-radius:14px;line-height:1.9}
+.guide pre{direction:ltr;text-align:left;overflow:auto;padding:10px;background:var(--paper)}
+@media(max-width:920px){.navigation{width:185px}.app-bar{gap:12px;padding-inline:12px}.brand{min-width:auto}.detail{min-width:285px}.header-actions{gap:3px}}
+@media(max-width:730px){.app-bar{flex-wrap:wrap;height:103px;gap:6px;padding:6px 9px}.brand{flex:1}.brand strong{font-size:13px}.brand small{font-size:10px}.brand-mark{width:31px;height:31px}.compact{display:inline-block;font-size:11px}.search-wrap{order:3;min-width:100%;max-width:none}.layout{height:calc(100dvh - 103px)}.navigation{display:none;position:fixed;z-index:4;inset:103px 0 0 auto;width:min(275px,82vw);box-shadow:0 8px 28px #153b3633}.navigation.open{display:flex}.detail{position:fixed;z-index:4;inset:103px auto 0 0;width:min(440px,100%);min-width:0;box-shadow:0 8px 28px #153b3644}.map-header{padding:10px 12px}.header-actions .quiet{font-size:11px;padding-inline:4px}.header-actions .primary{padding:7px 5px;font-size:11px}.header-actions .icon-button{min-width:27px}.guide{margin:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+</style><script type="module">const demoSuggest = (() => {
+const normalize = value => value.toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ');
+const words = value => new Set(normalize(value).match(/[\p{L}\p{N}]{3,}/gu) ?? []);
+const overlap = (a,b) => [...a].filter(word => b.has(word)).length;
+const rank = (query, candidates, label) => {
+  const queryWords = words(query);
+  return candidates.map(item => ({ item, score: overlap(queryWords,words(label(item))) }))
+    .filter(hit => hit.score).sort((a,b) => b.score - a.score);
+};
+
+async function suggest(input, state, config) {
+  const docs = state.docs.filter(doc => !doc.deleted);
+  const target = docs.find(doc => doc.id === input.target);
+  const query = [input.instruction,input.text,target?.title].filter(Boolean).join('\n');
+  const categories = rank(query,state.categories,category => category.title);
+  const matches = rank(query,docs.filter(doc => doc.id !== target?.id),doc => doc.title + ' ' + doc.body.slice(0,2400));
+  const impacted = target ? docs.filter(doc => doc.related.includes(target.id) || target.related.includes(doc.id)) : [];
+  const possibleDuplicates = input.text ? docs.filter(doc => doc.id !== target?.id &&
+    (normalize(doc.title.trim()) === normalize((input.title ?? '').trim()) ||
+    (doc.body.trim().length >= 24 && normalize(doc.body.trim()) === normalize(input.text.trim())))) : [];
+  const suggested = categories[0]?.item.id ?? null;
+  const related = matches.slice(0,4).map(hit => hit.item.id);
+  const result = {
+    mode: 'local', summary: possibleDuplicates.length ? 'سندی با عنوان یا متن یکسان پیدا شد.' : 'پیشنهاد محلی بر اساس واژه‌های مشترک تهیه شد.',
+    category: suggested, related, duplicates: possibleDuplicates.map(doc => doc.id),
+    impacted: impacted.map(doc => doc.id), contradictions: [], change: null
+  };
+  if (!input.useProvider) {
+    if (input.text && input.title && (target || suggested || state.categories[0])) {
+      result.change = { id: target?.id ?? null, title: input.title, kind:target?.kind, meetingDate:target?.meetingDate,
+        category: suggested ?? target?.category ?? state.categories[0].id, body: input.text,
+        status: 'draft', related };
+    }
+    return result;
+  }
+
+
+  return result;
+}
+return suggest;
+})();
+(() => {
+  const key = 'ramach-knowledge-hub-public-v1';
+  const seed = {
+    head:'sample',categoryRev:'sample',categories:[
+      {id:'management',title:'مدیریت و برنامه‌ریزی',parent:null},
+      {id:'projects',title:'پروژه‌ها',parent:null},
+      {id:'training',title:'آموزش',parent:null},
+      {id:'templates',title:'الگوهای کاری',parent:'training'},
+      {id:'meetings',title:'جلسات',parent:null},
+      {id:'research',title:'تحقیقات',parent:null},
+      {id:'services',title:'خدمات',parent:null}
+    ],docs:[
+      {id:'sample-brief',title:'الگوی تعریف پروژه',category:'projects',status:'draft',related:['sample-notes'],
+        body:'## تعریف پروژه\n\n- هدف\n- دامنه کار\n- خروجی‌ها\n- پرسش‌های باز'},
+      {id:'sample-notes',title:'نمونه قالب گزارش جلسه',category:'meetings',status:'draft',related:['sample-brief'],
+        kind:'meeting',meetingDate:'2026-12-05',body:'## حاضران\n\n## موضوع‌های جلسه\n\n## جمع‌بندی و تصمیم‌ها\n\n## اقدام‌های بعدی، مسئول و مهلت\n\n## موارد باز برای جلسه بعد'},
+      {id:'sample-lesson',title:'الگوی ثبت تجربه',category:'templates',status:'draft',related:[],
+        body:'- چه چیزی بررسی شد؟\n- چه آموختیم؟\n- چه اقدامی باید پیگیری شود؟'}
+    ],versions:{}
+  };
+  for (const doc of seed.docs) {
+    Object.assign(doc,{updatedAt:null,deleted:false,rev:crypto.randomUUID()});
+    seed.versions[doc.id] = [{doc,sha:doc.rev,date:null,author:'نمونه',message:'قالب اولیه'}];
+  }
+  const proposals = new Map();
+  const fail = text => { throw new Error(text); };
+  const load = () => {
+    const stored = localStorage.getItem(key);
+    return stored ? JSON.parse(stored) : structuredClone(seed);
+  };
+  const write = state => localStorage.setItem(key,JSON.stringify(state));
+  function save(state,input,id,message) {
+    if (!input.title?.trim() || !state.categories.some(category => category.id === input.category)) {
+      fail('عنوان و دسته سند را وارد کنید.');
+    }
+    const doc = {...input,id,title:input.title.trim(),deleted:input.deleted === true,updatedAt:new Date().toISOString(),
+      rev:crypto.randomUUID()};
+    const index = state.docs.findIndex(item => item.id === id);
+    if (index < 0) state.docs.push(doc);
+    else state.docs[index] = doc;
+    (state.versions[id] ??= []).unshift({doc,sha:doc.rev,date:doc.updatedAt,author:'مرورگر',message});
+    state.head = doc.rev;
+    write(state);
+    return doc;
+  }
+  window.ramachPages = async (request,method,input) => {
+    const url = new URL(request,'https://ramach.example/');
+    const route = url.pathname.slice(1);
+    if (route === 'session') return {name:'demo',role:'admin',pages:true,demo:true,provider:false};
+    const state = load();
+    if (route === 'state') {
+      const {versions,...data} = state;
+      return data;
+    }
+    if (route === 'categories') {
+      if (input.rev !== state.categoryRev) fail('دسته‌ها تغییر کرده‌اند. داده‌ها را تازه‌سازی کنید.');
+      const lookup = new Map(input.categories.map(category => [category.id,category]));
+      if (state.docs.some(doc => !lookup.has(doc.category))) fail('پیش از حذف دسته، اسناد آن را جابه‌جا کنید.');
+      for (const category of lookup.values()) {
+        if (!category.title.trim()) fail('نام دسته لازم است.');
+        const visited = new Set([category.id]);
+        for (let parent=category.parent;parent;parent=lookup.get(parent).parent) {
+          if (!lookup.has(parent) || visited.has(parent)) fail('دسته والد وجود ندارد یا حلقه ایجاد می‌کند.');
+          visited.add(parent);
+        }
+        category.title = category.title.trim();
+      }
+      state.categories = [...lookup.values()];
+      state.head = state.categoryRev = crypto.randomUUID();
+      write(state);
+      return {};
+    }
+    if (route === 'documents' && method === 'POST') return save(state,input,crypto.randomUUID(),'ساخت سند');
+    if (route === 'assistant') {
+      const result = await demoSuggest(input,state,{});
+      if (result.change) {
+        result.change.id ??= crypto.randomUUID();
+        result.proposal = crypto.randomUUID();
+        proposals.set(result.proposal,{head:state.head,doc:result.change});
+      }
+      return result;
+    }
+    if (route === 'assistant/apply') {
+      const proposal = proposals.get(input.proposal);
+      if (!proposal || proposal.head !== state.head) fail('پیشنهاد را دوباره بررسی کنید.');
+      const saved = save(state,proposal.doc,proposal.doc.id,'ثبت پیشنهاد تأییدشده');
+      proposals.delete(input.proposal);
+      return saved;
+    }
+    const [,id,action] = route.split('/');
+    const existing = state.docs.find(doc => doc.id === id);
+    if (!existing) fail('سند پیدا نشد.');
+    const versions = state.versions[id];
+    if (action === 'history') return versions.map(({doc,...version}) => version);
+    if (action === 'version') {
+      const version = versions.find(item => item.sha === url.searchParams.get('sha'))?.doc;
+      if (!version) fail('نسخه پیدا نشد.');
+      const {body,rev,...metadata} = version;
+      return {...version,raw:'---\n'+JSON.stringify(metadata,null,2)+'\n---\n\n'+body};
+    }
+    if (input.rev !== existing.rev) fail('سند تغییر کرده است. داده‌ها را تازه‌سازی کنید.');
+    if (action === 'restore') {
+      const version = input.sha ? versions.find(item => item.sha === input.sha)?.doc : existing;
+      if (!version) fail('نسخه پیدا نشد.');
+      const category = state.categories.some(item => item.id === version.category) ? version.category : existing.category;
+      return save(state,{...version,category,deleted:false},id,'بازگردانی سند');
+    }
+    if (method === 'DELETE') return save(state,{...existing,deleted:true},id,'انتقال به سطل بازیافت');
+    if (method === 'PUT') return save(state,input,id,'ویرایش سند');
+    fail('درخواست پیدا نشد.');
+  };
+})();
+
+const get = id => document.getElementById(id);
+const fa = new Intl.NumberFormat('fa-IR');
+const dateFormat = new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tehran'});
+const dateText = value => value && Number.isFinite(Date.parse(value)) ? dateFormat.format(new Date(value)) : '—';
+const statusLabels = { draft:'پیش‌نویس','needs-content':'نیازمند تکمیل',active:'فعال',archived:'بایگانی‌شده' };
+const roleLabels = { admin:'مدیر',editor:'ویراستار',viewer:'مشاهده‌کننده' };
+let user;
+let state = { categories:[],docs:[] };
+let selectedCategory = null;
+let selectedDocument = null;
+let detailMode = 'closed';
+let creatingMeeting = false;
+let dirty = false;
+let toastTimer;
+const expanded = new Set();
+const documentById = id => state.docs.find(doc => doc.id === id);
+const categoryById = id => state.categories.find(item => item.id === id);
+const living = () => state.docs.filter(doc => !doc.deleted);
+const canEdit = () => user?.role !== 'viewer';
+
+function el(tag,label='',className='') {
+  const node = document.createElement(tag);
+  if (label) node.textContent = label;
+  if (className) node.className = className;
+  return node;
+}
+
+function button(label,action,className='outline') {
+  const node = el('button',label,className);
+  node.type = 'button';
+  node.addEventListener('click',action);
+  return node;
+}
+
+function message(text,bad=false) {
+  const notice = get('notice');
+  notice.textContent = text;
+  notice.className = bad ? 'bad' : '';
+  notice.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { notice.hidden = true; },5500);
+}
+
+async function api(path,method='GET',body) {
+  if (window.ramachPages) return window.ramachPages(path,method,body);
+  const headers = method === 'GET' ? {} : {'Content-Type':'application/json','X-Ramach-Request':'1'};
+  const response = await fetch('/api/'+path,{method,headers,body:body === undefined ? undefined : JSON.stringify(body)});
+  const payload = await response.json();
+  if (!response.ok) {
+    if (response.status === 401 && path !== 'login') showLogin();
+    throw new Error(payload.error);
+  }
+  return payload;
+}
+
+async function attempt(action,control) {
+  if (control) control.disabled = true;
+  try { await action(); }
+  catch (error) { message(error.message,true); }
+  finally { if (control) control.disabled = false; }
+}
+
+function showLogin() {
+  get('workspace').hidden = true;
+  get('login').hidden = false;
+  get('login-form').elements.name.focus();
+  if (get('modal').open) get('modal').close();
+  state = { categories:[],docs:[] };
+  user = null;
+  selectedCategory = selectedDocument = null;
+  detailMode = 'closed';
+  dirty = false;
+  for (const id of ['graph','tree','detail','search-results','modal-content']) get(id).replaceChildren();
+  get('search').value = '';
+  get('search-results').hidden = true;
+  get('detail').hidden = true;
+}
+
+async function openWorkspace() {
+  user = await api('session');
+  get('login').hidden = true;
+  get('workspace').hidden = false;
+  get('role').textContent = user.pages ? 'ذخیره در این مرورگر' : roleLabels[user.role]+' · '+user.name;
+  get('session-source').textContent = user.pages ? 'دموی عمومی با داده نمونه' : user.demo ? 'نسخه محلی' : 'مخزن خصوصی GitHub';
+  get('logout').hidden = Boolean(user.pages);
+  get('new-doc').hidden = get('assistant-open').hidden = get('trash').hidden = !canEdit();
+  get('category-settings').hidden = user.role !== 'admin';
+  await refresh();
+}
+
+async function refresh(force=false) {
+  state = await api('state'+(force ? '?refresh=1' : ''));
+  if (selectedCategory && !categoryById(selectedCategory)) selectedCategory = null;
+  if (selectedDocument && !documentById(selectedDocument)) {
+    selectedDocument = null;
+    detailMode = 'closed';
+  }
+  renderTree();
+  renderGraph(true);
+  renderDetail();
+}
+
+function mayNavigate() {
+  if (!dirty) return true;
+  if (!window.confirm('تغییرات ذخیره نشده‌اند. از ویرایش خارج می‌شوید؟')) return false;
+  dirty = false;
+  return true;
+}
+
+get('login-form').addEventListener('submit',event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = form.querySelector('button');
+  submit.disabled = true;
+  get('login-error').textContent = '';
+  (async () => {
+    try {
+      await api('login','POST',Object.fromEntries(new FormData(form)));
+      form.reset();
+      await openWorkspace();
+    } catch (error) {
+      if (user) message(error.message,true);
+      else get('login-error').textContent = error.message;
+    } finally { submit.disabled = false; }
+  })();
+});
+
+function pathToCategory(id) {
+  const path = [];
+  for (let item = categoryById(id); item; item = categoryById(item.parent)) path.unshift(item);
+  return path;
+}
+
+function navigate(category=null,doc=null) {
+  if (!mayNavigate()) return;
+  selectedCategory = category;
+  selectedDocument = doc;
+  detailMode = doc ? 'read' : category ? 'category' : 'closed';
+  for (const item of pathToCategory(category)) expanded.add(item.id);
+  get('navigation').classList.remove('open');
+  renderTree();
+  renderDetail();
+  renderGraph(true);
+}
+
+function openDocument(doc) {
+  if (doc) navigate(doc.category,doc.id);
+}
+
+function renderTree() {
+  const nav = get('tree');
+  nav.replaceChildren();
+  function branch(parent,container) {
+    for (const category of state.categories.filter(item => item.parent === parent)) {
+      const entry = el('div','','tree-entry'+(category.id === selectedCategory ? ' is-selected' : ''));
+      const expandedNow = expanded.has(category.id);
+      const toggle = button(expandedNow ? '▾' : '◂',() => {
+        if (expandedNow) expanded.delete(category.id);
+        else expanded.add(category.id);
+        renderTree();
+      },'toggle');
+      toggle.setAttribute('aria-expanded',String(expandedNow));
+      toggle.setAttribute('aria-label',category.title);
+      entry.append(toggle,button(category.title,() => navigate(category.id),'node-label'));
+      container.append(entry);
+      if (!expandedNow) continue;
+      const children = el('div','','tree-children');
+      branch(category.id,children);
+      for (const doc of living().filter(item => item.category === category.id)) {
+        children.append(button('◦ '+doc.title,() => openDocument(doc),'tree-doc'));
+      }
+      if (children.childNodes.length) container.append(children);
+    }
+  }
+  branch(null,nav);
+}
+
+const viewport = get('viewport');
+const graph = get('graph');
+let width = 850;
+let height = 480;
+let view = { x:0,y:0,scale:1 };
+const pointerLocations = new Map();
+let pointerDragged = false;
+let previousGesture;
+let blockClickUntil = 0;
+
+function graphItems() {
+  const doc = documentById(selectedDocument);
+  if (doc && !doc.deleted) {
+    const related = living().filter(item => doc.related.includes(item.id) || item.related.includes(doc.id))
+      .map(item => ({ ...item, kind:'doc', relatedEdge:true }));
+    const category = categoryById(doc.category);
+    const options = [...(category ? [{ ...category,kind:'category' }] : []), ...related];
+    return { label:doc.title,options,doc:true };
+  }
+  const categories = state.categories.filter(category => category.parent === selectedCategory).map(item => ({ ...item,kind:'category' }));
+  const docs = living().filter(item => item.category === selectedCategory).map(item => ({ ...item,kind:'doc' }));
+  return { label:categoryById(selectedCategory)?.title ?? 'راماج',options:[...categories,...docs] };
+}
+
+function renderGraph(fit=false) {
+  const items = graphItems();
+  const category = categoryById(selectedCategory);
+  const current = documentById(selectedDocument);
+  get('map-title').textContent = current?.title ?? category?.title ?? 'نقشه دانش';
+  const trail = get('map-path');
+  trail.replaceChildren();
+  if (category || current) {
+    trail.append(button('نقشه دانش',() => navigate(),''),document.createTextNode(' / '));
+    const hierarchy = pathToCategory(selectedCategory);
+    hierarchy.slice(0,current ? hierarchy.length : -1).forEach(entry => {
+      trail.append(button(entry.title,() => navigate(entry.id),''),document.createTextNode(' / '));
+    });
+  }
+  get('counts').textContent = fa.format(state.categories.length)+' دسته · '+fa.format(living().length)+' سند';
+  graph.replaceChildren();
+  const sorted = [[],[]];
+  items.options.forEach((item,index) => sorted[index%2].push(item));
+  const ns = 'http://www.w3.org/2000/svg';
+  const edges = document.createElementNS(ns,'svg');
+  edges.setAttribute('class','edges');
+  edges.setAttribute('aria-hidden','true');
+  const rows = Math.max(1,...sorted.map(side => side.length));
+  height = Math.max(350,rows*70+36);
+  width = 830;
+  edges.setAttribute('width',width);
+  edges.setAttribute('height',height);
+  graph.style.width = width+'px';
+  graph.style.height = height+'px';
+  graph.append(edges);
+
+  function positioned(label,x,y,w,h,kind,action) {
+    const element = button('',event => {
+      if (event.detail && (pointerDragged || performance.now() < blockClickUntil)) return;
+      action();
+    },'graph-node '+kind);
+    element.title = label;
+    if (kind !== 'center') element.append(el('i'));
+    element.append(el('strong',label));
+    Object.assign(element.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+    graph.append(element);
+  }
+  const centerX = 415;
+  const centerY = height/2;
+  const rootW = 182;
+  positioned(items.label,centerX-rootW/2,centerY-39,rootW,78,'center',() => {
+    if (current) navigate(current.category);
+    else if (category) navigate(category.parent);
+  });
+  sorted.forEach((side,index) => {
+    const right = index === 0;
+    side.forEach((item,row) => {
+      const x = right ? 602 : 14;
+      const y = centerY + (row-(side.length-1)/2)*70;
+      const startX = centerX + (right ? 1 : -1)*(rootW/2);
+      const endX = right ? x : x+214;
+      const bend = (startX+endX)/2;
+      const edge = document.createElementNS(ns,'path');
+      edge.setAttribute('d','M '+startX+' '+centerY+' C '+bend+' '+centerY+' '+bend+' '+y+' '+endX+' '+y);
+      if (item.relatedEdge) edge.setAttribute('class','cross');
+      edges.append(edge);
+      positioned(item.title,x,y-27,214,54,item.kind,() => item.kind === 'doc' ? openDocument(item) : navigate(item.id));
+    });
+  });
+  if (fit) fitGraph();
+}
+
+function updateGraph() {
+  graph.style.transform = 'translate('+view.x+'px,'+view.y+'px) scale('+view.scale+')';
+  get('zoom-value').value = fa.format(Math.round(view.scale*100))+'٪';
+}
+
+function fitGraph() {
+  const options = graphItems().options.length;
+  const contentWidth = options === 0 ? 220 : options === 1 ? 510 : width;
+  const centering = options === 1 ? 558 : width/2;
+  view.scale = Math.max(.22,Math.min(1.25,(viewport.clientWidth-24)/contentWidth,(viewport.clientHeight-45)/height));
+  view.x = viewport.clientWidth/2-centering*view.scale;
+  view.y = viewport.clientHeight/2-height*view.scale;
+  updateGraph();
+}
+
+function zoom(factor,x=viewport.clientWidth/2,y=viewport.clientHeight/2) {
+  const next = Math.min(2.6,Math.max(.22,view.scale*factor));
+  const ratio = next/view.scale;
+  view = { x:x-(x-view.x)*ratio,y:y-(y-view.y)*ratio,scale:next };
+  updateGraph();
+}
+
+function gesture() {
+  const [a,b] = [...pointerLocations.values()];
+  if (!a) return null;
+  return b ? { x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.hypot(a.x-b.x,a.y-b.y),count:2 }
+    : { ...a,distance:0,count:1 };
+}
+const pointerPosition = event => {
+  const rect = viewport.getBoundingClientRect();
+  return { x:event.clientX-rect.left,y:event.clientY-rect.top };
+};
+viewport.addEventListener('pointerdown',event => {
+  if (event.button !== 0 || event.target.closest('.map-controls')) return;
+  if (!pointerLocations.size) pointerDragged = false;
+  pointerLocations.set(event.pointerId,pointerPosition(event));
+  previousGesture = gesture();
+  if (pointerLocations.size > 1) pointerDragged = true;
+});
+viewport.addEventListener('pointermove',event => {
+  if (!pointerLocations.has(event.pointerId)) return;
+  pointerLocations.set(event.pointerId,pointerPosition(event));
+  const next = gesture();
+  if (!previousGesture || next.count !== previousGesture.count) { previousGesture = next; return; }
+  const dx = next.x-previousGesture.x;
+  const dy = next.y-previousGesture.y;
+  if (!pointerDragged && Math.hypot(dx,dy) < 4) return;
+  if (!viewport.hasPointerCapture(event.pointerId)) viewport.setPointerCapture(event.pointerId);
+  pointerDragged = true;
+  viewport.classList.add('dragging');
+  if (previousGesture.distance && next.distance) zoom(next.distance/previousGesture.distance,previousGesture.x,previousGesture.y);
+  view.x += dx;
+  view.y += dy;
+  previousGesture = next;
+  updateGraph();
+});
+for (const type of ['pointerup','pointercancel','lostpointercapture','pointerleave']) {
+  viewport.addEventListener(type,event => {
+    if (type === 'pointerleave' && viewport.hasPointerCapture(event.pointerId)) return;
+    if (!pointerLocations.delete(event.pointerId)) return;
+    if (pointerDragged) blockClickUntil = performance.now()+180;
+    previousGesture = gesture();
+    if (!previousGesture) viewport.classList.remove('dragging');
+  });
+}
+viewport.addEventListener('wheel',event => {
+  if (event.target.closest('.map-controls')) return;
+  event.preventDefault();
+  const point = pointerPosition(event);
+  zoom(Math.exp(-event.deltaY*.0014),point.x,point.y);
+},{passive:false});
+new ResizeObserver(() => { if (!get('workspace').hidden) fitGraph(); }).observe(viewport);
+get('zoom-in').onclick = () => zoom(1.22);
+get('zoom-out').onclick = () => zoom(.82);
+get('zoom-fit').onclick = fitGraph;
+
+function inlineText(element,text) {
+  const tokens = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|_[^_]+_|[^ ]?\x60[^\x60]+\x60)/g);
+  for (const token of tokens) {
+    const link = /^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/.exec(token);
+    if (link) {
+      const anchor = el('a',link[1]);
+      anchor.href = link[2];
+      anchor.rel = 'noopener noreferrer';
+      anchor.target = '_blank';
+      element.append(anchor);
+    } else if (token.startsWith('**') && token.endsWith('**') && token.length > 4) element.append(el('strong',token.slice(2,-2)));
+    else if (token.startsWith('_') && token.endsWith('_') && token.length > 2) element.append(el('em',token.slice(1,-1)));
+    else if (token.startsWith('\x60') && token.endsWith('\x60') && token.length > 2) element.append(el('code',token.slice(1,-1)));
+    else element.append(document.createTextNode(token));
+  }
+}
+
+function markdown(text) {
+  const output = el('div','','markdown');
+  let list;
+  let code;
+  let paragraph;
+  for (const line of text.split('\n')) {
+    if (/^\x60{3}/.test(line)) {
+      if (code) { output.append(el('pre',code.join('\n'))); code = null; }
+      else code = [];
+      list = paragraph = null;
+      continue;
+    }
+    if (code) { code.push(line); continue; }
+    const heading = /^(#{1,6})\s+(.+)$/.exec(line);
+    const item = /^\s*([-*]|\d+\.)\s+(.+)$/.exec(line);
+    if (item) {
+      const tag = /\d/.test(item[1]) ? 'ol' : 'ul';
+      if (!list || list.localName !== tag) { list = el(tag); output.append(list); }
+      const li = el('li');
+      inlineText(li,item[2]);
+      list.append(li);
+      paragraph = null;
+      continue;
+    }
+    list = null;
+    if (heading || /^>\s?/.test(line)) {
+      const node = heading ? el('h'+Math.min(6,heading[1].length+1)) : el('blockquote');
+      inlineText(node,heading ? heading[2] : line.replace(/^>\s?/,''));
+      output.append(node);
+      paragraph = null;
+    } else if (!line.trim()) {
+      paragraph = null;
+    } else {
+      if (!paragraph) { paragraph = el('p'); output.append(paragraph); }
+      else paragraph.append(el('br'));
+      inlineText(paragraph,line);
+    }
+  }
+  if (code) output.append(el('pre',code.join('\n')));
+  return output;
+}
+
+function detailHeader(title,subtitle) {
+  const wrap = el('div','','detail-head');
+  const titles = el('div');
+  if (subtitle) titles.append(el('small',subtitle));
+  titles.append(el('h2',title));
+  wrap.append(titles,button('×',() => {
+    if (!mayNavigate()) return;
+    detailMode = 'closed';
+    renderDetail();
+  },'icon-button'));
+  wrap.lastChild.setAttribute('aria-label','بستن پنل');
+  return wrap;
+}
+
+function renderDetail() {
+  const panel = get('detail');
+  panel.hidden = detailMode === 'closed';
+  panel.replaceChildren();
+  if (panel.hidden) return;
+  const doc = documentById(selectedDocument);
+  const category = categoryById(selectedCategory);
+  if (detailMode === 'edit') { renderEditor(panel,doc); return; }
+  if (detailMode === 'meetings') {
+    panel.append(detailHeader('حافظه جلسات'));
+    if (canEdit()) panel.append(button('＋ ثبت گزارش جلسه',() => newDocument(true),'primary'));
+    const meetings = living().filter(item => item.kind === 'meeting').sort((a,b) => b.meetingDate.localeCompare(a.meetingDate));
+    if (!meetings.length) panel.append(el('p','هنوز گزارشی ثبت نشده است.','soft'));
+    for (const item of meetings) {
+      const date = new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(item.meetingDate));
+      panel.append(button(date+' · '+item.title,() => openDocument(item),'list-button'));
+    }
+    return;
+  }
+  if (detailMode === 'category' && category) {
+    panel.append(detailHeader(category.title,'دسته'));
+    const children = state.categories.filter(item => item.parent === category.id);
+    const docs = living().filter(item => item.category === category.id);
+    for (const child of children) panel.append(button('◇ '+child.title,() => navigate(child.id),'list-button'));
+    for (const item of docs) panel.append(button('◦ '+item.title,() => openDocument(item),'list-button'));
+    if (!children.length && !docs.length) panel.append(el('p','این دسته هنوز سندی ندارد.','soft'));
+    if (canEdit()) panel.append(button('＋ سند در این دسته',newDocument));
+    return;
+  }
+  if (!doc) { panel.hidden = true; return; }
+  panel.append(detailHeader(doc.title,category?.title),el('span',doc.deleted?'در سطل بازیافت':statusLabels[doc.status],'status-pill'));
+  if (doc.kind === 'meeting') {
+    const date = new Intl.DateTimeFormat('fa-IR',{dateStyle:'long',timeZone:'UTC'}).format(new Date(doc.meetingDate));
+    panel.append(el('p','تاریخ جلسه '+date,'soft'));
+  }
+  if (doc.updatedAt) panel.append(el('p','آخرین تغییر '+dateText(doc.updatedAt),'soft'));
+  const tools = el('div','','actions');
+  if (canEdit()) {
+    if (doc.deleted) tools.append(button('بازیابی',event => attempt(async () => {
+      await api('documents/'+doc.id+'/restore','POST',{rev:doc.rev});
+      await refresh(true);
+      message('سند بازیابی شد.');
+    },event.currentTarget),'primary'));
+    else tools.append(button('ویرایش',() => { detailMode = 'edit'; renderDetail(); }),button('انتقال به سطل',() => removeDocument(doc),'outline danger'));
+  }
+  tools.append(button('تاریخچه',event => attempt(() => historyDialog(doc),event.currentTarget)));
+  panel.append(tools,markdown(doc.body||'این سند هنوز متن ندارد.'));
+  const related = living().filter(item => doc.related.includes(item.id) || item.related.includes(doc.id));
+  if (related.length) {
+    const links = el('section','','links');
+    links.append(el('h3','سندهای مرتبط'));
+    for (const item of related) links.append(button(item.title,() => openDocument(item),'list-button'));
+    panel.append(links);
+  }
+}
+
+function field(form,label,control,name,value) {
+  const wrap = el('label',label);
+  control.name = name;
+  if (value !== undefined) control.value = value;
+  wrap.append(control);
+  form.append(wrap);
+  return control;
+}
+function option(value,label,selected=false) {
+  const node = el('option',label);
+  node.value = value;
+  node.selected = selected;
+  return node;
+}
+function categoryField(form,current,label='دسته') {
+  const select = el('select');
+  select.required = true;
+  if (!current) select.append(option('','دسته را انتخاب کنید',true));
+  for (const item of state.categories) select.append(option(item.id,pathToCategory(item.id).map(entry => entry.title).join(' / '),item.id === current));
+  return field(form,label,select,'category');
+}
+
+function newDocument(meeting=false) {
+  if (!mayNavigate()) return;
+  creatingMeeting = meeting === true;
+  selectedDocument = null;
+  detailMode = 'edit';
+  renderDetail();
+  renderGraph(true);
+}
+
+function renderEditor(panel,doc) {
+  const meeting = doc ? doc.kind === 'meeting' : creatingMeeting;
+  panel.append(detailHeader(doc ? 'ویرایش سند' : meeting ? 'ثبت گزارش جلسه' : 'سند جدید'));
+  const form = el('form');
+  const title = field(form,'عنوان',el('input'),'title',doc?.title ?? '');
+  title.required = true;
+  title.maxLength = 160;
+  if (meeting) {
+    const date = field(form,'تاریخ جلسه',el('input'),'meetingDate');
+    date.type = 'date';
+    date.required = true;
+    date.value = doc?.meetingDate ?? new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format(new Date());
+  }
+  categoryField(form,doc?.category ?? selectedCategory);
+  const statuses = el('select');
+  for (const [key,label] of Object.entries(statusLabels)) statuses.append(option(key,label,key === (doc?.status ?? 'draft')));
+  field(form,'وضعیت',statuses,'status');
+  const relations = el('select');
+  relations.multiple = true;
+  for (const item of living().filter(item => item.id !== doc?.id || doc?.related.includes(item.id))) {
+    if (item.id !== doc?.id) relations.append(option(item.id,item.title,doc?.related.includes(item.id)));
+  }
+  for (const id of doc?.related ?? []) {
+    const item = documentById(id);
+    if (item?.deleted) relations.append(option(item.id,item.title+' (در سطل بازیافت)',true));
+  }
+  field(form,'ارتباط با اسناد',relations,'related');
+  const template = '## حاضران\n\n\n## موضوع‌های جلسه\n\n\n## جمع‌بندی و تصمیم‌ها\n\n\n## اقدام‌های بعدی، مسئول و مهلت\n\n\n## موارد باز برای جلسه بعد\n\n';
+  const body = field(form,'محتوا (Markdown)',el('textarea'),'body',doc?.body ?? (meeting ? template : ''));
+  body.rows = 11;
+  const actions = el('div','','actions');
+  const save = el('button','ذخیره سند','primary');
+  save.type = 'submit';
+  actions.append(save,button('پیش‌نمایش',() => {
+    const preview = dialog('پیش‌نمایش سند');
+    preview.append(markdown(body.value));
+  }),button('انصراف',() => {
+    if (!mayNavigate()) return;
+    detailMode = doc ? 'read' : selectedCategory ? 'category' : 'closed';
+    renderDetail();
+  }));
+  form.append(actions);
+  form.oninput = () => { dirty = true; };
+  form.onsubmit = event => {
+    event.preventDefault();
+    void attempt(async () => {
+      const data = new FormData(form);
+      const input = { title:data.get('title'),category:data.get('category'),status:data.get('status'),
+        related:data.getAll('related'),body:data.get('body'),rev:doc?.rev };
+      if (meeting) Object.assign(input,{kind:'meeting',meetingDate:data.get('meetingDate')});
+      const saved = await api(doc?'documents/'+doc.id:'documents',doc?'PUT':'POST',input);
+      dirty = false;
+      selectedDocument = saved.id;
+      selectedCategory = saved.category;
+      detailMode = 'read';
+      expanded.add(saved.category);
+      await refresh(true);
+      message('نسخه جدید سند ثبت شد.');
+    },save);
+  };
+  panel.append(form);
+  title.focus();
+}
+
+function dialog(title) {
+  const container = get('modal-content');
+  container.replaceChildren();
+  const header = el('div','','detail-head');
+  const close = button('×',() => get('modal').close(),'icon-button');
+  close.setAttribute('aria-label','بستن پنجره');
+  header.append(el('h2',title),close);
+  container.append(header);
+  if (!get('modal').open) get('modal').showModal();
+  return container;
+}
+
+function removeDocument(doc) {
+  const modal = dialog('انتقال سند به سطل بازیافت');
+  modal.append(el('p',doc.title),button('انتقال به سطل',event => attempt(async () => {
+    await api('documents/'+doc.id,'DELETE',{rev:doc.rev});
+    get('modal').close();
+    navigate(doc.category);
+    await refresh(true);
+    message('سند به سطل بازیافت منتقل شد.');
+  },event.currentTarget),'outline danger'));
+}
+
+function diff(from,to) {
+  const pane = el('div','','compare');
+  const a = from.split('\n');
+  const b = to.split('\n');
+  const line = (text,kind) => pane.append(el('span',kind === 'added' ? '+ '+text : kind === 'removed' ? '− '+text : '  '+text,kind));
+  if (a.length*b.length > 300_000 || a.length+b.length > 2500) {
+    pane.append(el('span','نسخه مبنا','version-label'),el('pre',from),el('span','نسخه مقایسه','version-label'),el('pre',to));
+    return pane;
+  }
+  const table = Array.from({length:a.length+1},() => new Uint16Array(b.length+1));
+  for (let i=a.length-1;i>=0;i--) for (let j=b.length-1;j>=0;j--) {
+    table[i][j] = a[i] === b[j] ? table[i+1][j+1]+1 : Math.max(table[i+1][j],table[i][j+1]);
+  }
+  let i=0;
+  let j=0;
+  while (i<a.length || j<b.length) {
+    if (i<a.length && j<b.length && a[i] === b[j]) { line(a[i],''); i++; j++; }
+    else if (i<a.length && (j===b.length || table[i+1][j]>=table[i][j+1])) { line(a[i++],'removed'); }
+    else line(b[j++],'added');
+  }
+  return pane;
+}
+
+async function historyDialog(doc) {
+  const history = await api('documents/'+doc.id+'/history');
+  const panel = dialog('تاریخچه «'+doc.title+'»');
+  const actions = el('div','','actions');
+  const a = el('select');
+  const b = el('select');
+  a.setAttribute('aria-label','نسخه مبنا');
+  b.setAttribute('aria-label','نسخه مقایسه');
+  if (!history.length) { panel.append(el('p','تاریخچه‌ای ثبت نشده است.')); return; }
+  for (const [index,item] of history.entries()) {
+    const label = dateText(item.date)+' · '+item.author+' · '+item.message;
+    a.append(option(item.sha,label,index === Math.min(1,history.length-1)));
+    b.append(option(item.sha,label,index === 0));
+  }
+  const output = el('div');
+  const fetchVersion = sha => api('documents/'+doc.id+'/version?sha='+sha);
+  const compare = async () => {
+    const [left,right] = await Promise.all([fetchVersion(a.value),fetchVersion(b.value)]);
+    output.replaceChildren(diff(left.raw,right.raw));
+  };
+  panel.append(el('p','نسخه مبنا و نسخه مقایسه را انتخاب کنید. بازگردانی، نسخه انتخاب‌شده در کادر دوم را دوباره ثبت می‌کند.','soft'));
+  const fields=el('div');
+  field(fields,'نسخه مبنا',a,'base');
+  field(fields,'نسخه مقایسه',b,'compare');
+  actions.append(button('مقایسه',event => attempt(compare,event.currentTarget)));
+  if (canEdit()) actions.append(button('بازگردانی نسخه',event => attempt(async () => {
+    if (!window.confirm('نسخه انتخاب‌شده به‌عنوان یک نسخه جدید ثبت شود؟')) return;
+    await api('documents/'+doc.id+'/restore','POST',{rev:doc.rev,sha:b.value});
+    get('modal').close();
+    await refresh(true);
+    message('نسخه انتخاب‌شده بازگردانی شد.');
+  },event.currentTarget),'primary'));
+  panel.append(fields,actions,output);
+  await compare();
+}
+
+function categoriesDialog() {
+  const panel = dialog('مدیریت دسته‌ها');
+  const categories = state.categories.map(item => ({...item}));
+  const rev = state.categoryRev;
+  const form = el('form');
+  const rows = el('div');
+  const controls = el('div','','actions');
+  const save = el('button','ذخیره دسته‌ها','primary');
+  save.type = 'submit';
+  controls.append(button('＋ دسته جدید',() => {
+    categories.push({id:crypto.randomUUID(),title:'',parent:null});
+    redraw();
+    rows.lastChild.querySelector('input').focus();
+  }),save);
+  function redraw() {
+    rows.replaceChildren();
+    for (const category of categories) {
+      const row = el('div','','category-row');
+      const title = el('input');
+      title.required = true;
+      title.maxLength = 120;
+      title.value = category.title;
+      title.placeholder = 'نام دسته';
+      title.setAttribute('aria-label','نام دسته');
+      title.oninput = () => { category.title = title.value; };
+      const parent = el('select');
+      parent.setAttribute('aria-label','دستهٔ والد');
+      parent.append(option('','سطح اول',!category.parent));
+      for (const item of categories.filter(item => item.id !== category.id)) parent.append(option(item.id,item.title || 'دسته جدید',item.id === category.parent));
+      parent.onchange = () => { category.parent = parent.value||null; };
+      row.append(title,parent,button('حذف',() => {
+        if (categories.some(item => item.parent === category.id)) {
+          message('ابتدا زیرمجموعه‌های این دسته را جابه‌جا کنید.',true);
+          return;
+        }
+        categories.splice(categories.indexOf(category),1);
+        redraw();
+      },'quiet danger'));
+      rows.append(row);
+    }
+  }
+  redraw();
+  form.append(rows,controls);
+  panel.append(form);
+  form.onsubmit = event => {
+    event.preventDefault();
+    void attempt(async () => {
+      await api('categories','PUT',{rev,categories});
+      get('modal').close();
+      await refresh(true);
+      message('ساختار دسته‌ها ثبت شد.');
+    },save);
+  };
+}
+
+function trashDialog() {
+  const panel = dialog('سطل بازیافت');
+  const deleted = state.docs.filter(doc => doc.deleted);
+  if (!deleted.length) panel.append(el('p','سطل بازیافت خالی است.','soft'));
+  for (const doc of deleted) panel.append(button(doc.title,() => {
+    get('modal').close();
+    openDocument(doc);
+  },'list-button'));
+}
+
+function showRelated(panel,title,ids) {
+  const docs = ids.map(documentById).filter(Boolean);
+  if (!docs.length) return;
+  panel.append(el('h3',title),el('p',docs.map(doc => doc.title).join('، ')));
+}
+
+function assistantDialog() {
+  const panel = dialog('دستیار دانش');
+  panel.append(el('p',user.provider ? 'نتیجه تحلیل و پیش‌نمایش تغییر را پیش از ثبت بررسی کنید.' :
+    'تحلیل محلی بر اساس شباهت واژه‌ها، عنوان یا متن یکسان و ارتباط‌های ثبت‌شده انجام می‌شود.','soft'));
+  const form = el('form');
+  const instruction = field(form,'درخواست',el('textarea'),'instruction');
+  instruction.rows = 2;
+  instruction.required = true;
+  instruction.maxLength = 4000;
+  instruction.placeholder = 'مثلاً این متن را بررسی کن و دسته مناسبش را پیشنهاد بده';
+  const selection = el('select');
+  selection.append(option('','سند جدید یا فقط تحلیل',!selectedDocument));
+  for (const doc of living()) selection.append(option(doc.id,doc.title,doc.id === selectedDocument));
+  field(form,'سند موجود (اختیاری)',selection,'target');
+  const title = field(form,'عنوان پیشنهادی (اختیاری)',el('input'),'title');
+  title.maxLength = 160;
+  const existing = documentById(selectedDocument);
+  if (existing && !existing.deleted) title.value = existing.title;
+  const body = field(form,'متن ورودی (اختیاری)',el('textarea'),'text');
+  body.rows = 5;
+  if (user.provider) {
+    const allow = el('input');
+    allow.type = 'checkbox';
+    field(form,'ارسال متن ورودی و بخش‌های مرتبط به مدل تنظیم‌شده',allow,'useProvider');
+  }
+  const run = el('button','تحلیل','primary');
+  const result = el('div');
+  form.append(run);
+  panel.append(form,result);
+  form.onsubmit = event => {
+    event.preventDefault();
+    result.replaceChildren();
+    const data = new FormData(form);
+    void attempt(async () => {
+      const reply = await api('assistant','POST',{ instruction:data.get('instruction'),target:data.get('target'),
+        title:data.get('title'),text:data.get('text'),useProvider:data.has('useProvider') });
+      result.append(el('p',reply.summary));
+      if (reply.category) result.append(el('p','دسته پیشنهادی '+categoryById(reply.category)?.title));
+      showRelated(result,'ارتباط‌های پیشنهادی',reply.related);
+      showRelated(result,'موارد احتمالاً تکراری',reply.duplicates);
+      showRelated(result,'اسناد مرتبط با تغییر',reply.impacted);
+      if (reply.contradictions.length) {
+        result.append(el('h3','تناقض‌های احتمالی'));
+        const list = el('ul');
+        for (const item of reply.contradictions) list.append(el('li',item));
+        result.append(list);
+      }
+      if (!reply.change) return;
+      const current = documentById(reply.change.id);
+      const previewText = doc => doc ? [doc.title,categoryById(doc.category)?.title,statusLabels[doc.status],
+        doc.related.map(id => documentById(id)?.title ?? id).join('، '),'',doc.body].join('\n') : '';
+      result.append(el('h3','پیش‌نمایش تغییر'),diff(previewText(current),previewText(reply.change)));
+      result.append(button('تأیید و ثبت پیش‌نویس',event => attempt(async () => {
+        const saved = await api('assistant/apply','POST',{proposal:reply.proposal});
+        get('modal').close();
+        await refresh(true);
+        openDocument(saved);
+        message('پیشنهاد تأییدشده ثبت شد.');
+      },event.currentTarget),'primary'));
+    },run);
+  };
+}
+
+const search = get('search');
+const searchPanel = get('search-results');
+const normalize = value => value.toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ');
+search.oninput = () => {
+  const query = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+  searchPanel.replaceChildren();
+  searchPanel.hidden = !query.length;
+  if (!query.length) return;
+  const matches = (text) => query.every(part => normalize(text).includes(part));
+  const add = (label,action) => searchPanel.append(button(label,() => {
+    searchPanel.hidden = true;
+    search.value = '';
+    action();
+  },'list-button'));
+  for (const category of state.categories.filter(item => matches(item.title)).slice(0,10)) add('◇ '+category.title,() => navigate(category.id));
+  for (const doc of living().filter(item => matches([item.title,item.body,categoryById(item.category)?.title].join(' '))).slice(0,24)) {
+    add('◦ '+doc.title+' · '+(categoryById(doc.category)?.title ?? ''),() => openDocument(doc));
+  }
+  if (!searchPanel.childElementCount) searchPanel.append(el('p','نتیجه‌ای پیدا نشد.','soft'));
+};
+search.onfocus = () => { if (search.value) search.oninput(); };
+document.addEventListener('click',event => {
+  if (!event.target.closest('.search-wrap')) searchPanel.hidden = true;
+});
+document.addEventListener('keydown',event => {
+  if (!user || get('modal').open) return;
+  if (event.key === '/' && !event.target.matches('input,textarea,select,button')) {
+    event.preventDefault();
+    search.focus();
+  }
+  if (event.key === 'Escape') searchPanel.hidden = true;
+});
+window.addEventListener('beforeunload',event => { if (dirty) event.preventDefault(); });
+get('new-doc').onclick = newDocument;
+get('meeting-memory').onclick = () => {
+  if (!mayNavigate()) return;
+  selectedDocument = null;
+  selectedCategory = null;
+  detailMode = 'meetings';
+  get('navigation').classList.remove('open');
+  renderTree();
+  renderDetail();
+  renderGraph(true);
+};
+get('tree-home').onclick = () => navigate();
+get('nav-toggle').onclick = () => get('navigation').classList.toggle('open');
+get('trash').onclick = trashDialog;
+get('category-settings').onclick = () => { if (mayNavigate()) categoriesDialog(); };
+get('assistant-open').onclick = () => { if (mayNavigate()) assistantDialog(); };
+get('refresh').onclick = event => { if (mayNavigate()) void attempt(async () => { await refresh(true); message('داده‌ها تازه‌سازی شدند.'); },event.currentTarget); };
+get('logout').onclick = event => { if (mayNavigate()) void attempt(async () => { await api('logout','POST',{}); showLogin(); },event.currentTarget); };
+
+try { await openWorkspace(); }
+catch (error) { if (user) message(error.message,true); else showLogin(); }
+
+
+
+const guideLink=document.getElementById('pages-guide-link');
+guideLink.onclick=()=>{ const guide=document.getElementById('pages-guide'); dialog('راهنمای نسخه عمومی').append(...[...guide.querySelectorAll('p')].map(item=>item.cloneNode(true))); };
+</script>
+</head>
+<body>
+<main id="login" class="login" hidden>
+  <section class="login-card">
+    <div class="brand-mark" aria-hidden="true">ر</div>
+    <h1>هاب دانش راماج</h1>
+    <p>برای دسترسی به اسناد سازمان وارد شوید.</p>
+    <form id="login-form">
+      <label>نام کاربری<input name="name" dir="ltr" autocomplete="username" maxlength="80" required></label>
+      <label>گذرواژه<input name="password" type="password" dir="ltr" autocomplete="current-password" required></label>
+      <button class="primary">ورود</button>
+    </form><p id="login-error" class="error" role="alert"></p>
+  </section>
+</main>
+<div id="workspace" class="workspace" hidden>
+  <header class="app-bar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">ر</div><div><strong>هاب دانش راماج</strong><small id="session-source"></small></div></div>
+    <button id="nav-toggle" class="icon-button compact" type="button">فهرست</button>
+    <div class="search-wrap"><label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="جست‌وجوی سند یا دسته…" aria-label="جست‌وجوی سند یا دسته" autocomplete="off"><kbd>/</kbd></label><div id="search-results" class="search-results" hidden></div></div>
+    <div class="header-actions">
+      <button id="pages-guide-link" type="button" class="quiet">راهنما</button>
+      <button id="refresh" type="button" class="icon-button" title="تازه‌سازی" aria-label="تازه‌سازی">↻</button>
+      <button id="new-doc" class="primary" type="button">＋ سند جدید</button>
+      <button id="logout" class="quiet" type="button">خروج</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="navigation" class="navigation">
+      <div class="side-title"><h2>ساختار دانش</h2><button id="category-settings" type="button" class="icon-button" title="مدیریت دسته‌ها" aria-label="مدیریت دسته‌ها">⚙</button></div>
+      <button id="tree-home" class="tree-home" type="button"><span aria-hidden="true">◇</span> همه بخش‌ها</button>
+      <button id="meeting-memory" class="tree-home meeting-button" type="button"><span aria-hidden="true">◷</span> حافظه جلسات</button>
+      <nav id="tree" aria-label="دسته‌ها و اسناد"></nav>
+      <div class="side-bottom">
+        <button id="trash" type="button" class="quiet">سطل بازیافت</button>
+        <span id="role"></span>
+      </div>
+    </aside>
+    <main class="map">
+      <div class="map-header">
+        <div><div id="map-path"></div><h1 id="map-title">نقشه دانش</h1></div>
+        <div class="map-actions"><button id="assistant-open" class="assistant-button" type="button"><span aria-hidden="true">✦</span> دستیار دانش</button></div>
+      </div>
+      <div id="viewport" class="viewport" aria-label="نقشه تعاملی دانش">
+        <div id="graph" class="graph"></div>
+        <div class="map-controls">
+          <button id="zoom-in" type="button" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">＋</button>
+          <output id="zoom-value" aria-live="polite"></output>
+          <button id="zoom-out" type="button" title="کوچک‌نمایی" aria-label="کوچک‌نمایی">−</button>
+          <button id="zoom-fit" type="button" title="جا دادن نقشه" aria-label="جا دادن نقشه">⊡</button>
+        </div>
+      </div>
+      <footer class="map-footer"><span><i></i> دسته <i class="document-dot"></i> سند <i class="related-dot"></i> ارتباط سند</span><span id="counts"></span></footer>
+    </main>
+    <aside id="detail" class="detail" aria-label="جزئیات" hidden></aside>
+  </div>
+</div>
+<dialog id="modal"><div id="modal-content"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<section class="guide" id="pages-guide" hidden><h2>راهنمای نسخه عمومی</h2><p>از نقشه و جست‌وجو برای یافتن اسناد نمونه استفاده کنید. برای ساخت یا ویرایش از «سند جدید» و برای ثبت صورت‌جلسه از «حافظه جلسات» استفاده کنید. تاریخچه، ارائه پیشنهاد محلی و بازگردانی در همین مرورگر کار می‌کنند.</p><p>داده‌های این نسخه نمونه‌اند. اسناد و تغییرات در حافظه مرورگر شما می‌مانند. برای کار تیمی و نگه‌داری گزارش‌های واقعی از نصب خصوصی استفاده کنید.</p></section></body>
+</html>
