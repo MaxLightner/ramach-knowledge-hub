@@ -33,11 +33,11 @@
 <form id="version-form" class="form"><div class="grid"><label>پیش‌نویس<select id="draft-select" required></select></label><label>حساب دقیق مقصد<select id="account-select" required></select></label></div><label>متن نهایی کپشن<textarea id="caption" maxlength="3000" required></textarea></label><div class="grid"><label>زمان دقیق از (منطقه زمانی دستگاه)<input id="scheduled" type="datetime-local" required></label><label>پایان مهلت مجاز (۲ دقیقه تا ۲۴ ساعت)<input id="deadline" type="datetime-local" required></label></div><p id="timing-preview" class="mono info" aria-live="polite"></p><button id="version-submit" type="submit">ثبت نسخهٔ جدید</button></form>
 </section>
 <section class="panel"><h2>نسخه‌ها و تأییدهای خصوصی</h2><div id="versions"></div></section>
-<section class="panel"><h2>صف انتشار و نتیجه</h2><div id="jobs"></div></section>
+<section class="panel"><h2>صف انتشار و نتیجه (متنی)</h2><div id="jobs"></div></section><section class="panel"><h2>صف انتشار ویدیویی (خصوصی)</h2><p>فقط ویدیوهای مشخصی که اجازهٔ انتشارشان ثبت شده است؛ آماده‌سازی پیش از ساعت انتشار، بدون پست عمومی.</p><div id="video-jobs"></div></section>
 </section>
 </main>
 <dialog id="approval-modal"><h2>تأیید دقیق نسخه</h2><div id="approval-preview"></div><label class="check"><input type="checkbox" id="approval-check"> این نسخه را برای بازبینی تأیید می‌کنم. می‌دانم این تأیید صرفاً held است و بدون اجازهٔ جداگانه هیچ پستی منتشر نمی‌شود.</label><div class="tools"><button id="confirm-approval" type="button" disabled>ثبت تأیید</button><button id="cancel-approval" type="button" class="secondary">بازگشت</button></div></dialog>
 <dialog id="publication-modal"><h2>اجازهٔ صریح انتشار عمومی و زمان‌بندی</h2><div id="publication-preview"></div><label class="check"><input type="checkbox" id="publication-check"> صریحاً اجازه می‌دهم متن دقیق این نسخه در حساب مقصد و بازهٔ نمایش‌داده‌شده به‌صورت عمومی در لینکدین منتشر شود؛ حتی اگر مرورگر بسته باشد. ارسال ناموفق یا مبهم خودکار تکرار نمی‌شود.</label><div class="tools"><button id="confirm-publication" type="button" disabled>تأیید انتشار خودکار</button><button id="cancel-publication" type="button" class="secondary">بازگشت</button></div></dialog>
-<script type="module" src="publisher-ui.js?v=publisher-20261225-2"></script>
+<script type="module" src="publisher-ui.js?v=publisher-20261225-3"></script>
 </body>
 </html>
