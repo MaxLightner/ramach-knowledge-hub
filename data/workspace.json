@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T19:08:00Z",
+  "updatedAt": "2026-12-25T19:23:51.293Z",
   "projects": [
     {
       "id": "HUB",
@@ -21,6 +21,10 @@
     {
       "id": "CHANNELS",
       "name": "کانال‌ها و جامعه محصولات"
+    },
+    {
+      "id": "WEBSITE",
+      "name": "وب‌سایت و هویت بصری راماچ"
     }
   ],
   "tasks": [
@@ -171,6 +175,36 @@
       "owner": "مشترک",
       "status": "todo",
       "priority": "low",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "WEB-01",
+      "project": "WEBSITE",
+      "title": "بازبینی ساختار و مسیرهای کاربری سایت راماچ",
+      "owner": "دستیار",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "WEB-02",
+      "project": "WEBSITE",
+      "title": "تعیین هویت گرافیکی، تایپوگرافی و زبان بصری سایت",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "WEB-03",
+      "project": "WEBSITE",
+      "title": "هماهنگ‌سازی سایت با معرفی اپلیکیشن‌ها و مسیر جذب مشتری",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "medium",
       "due": "",
       "notes": ""
     }
