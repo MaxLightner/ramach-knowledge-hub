@@ -67,8 +67,8 @@ function encryptionBytes():Uint8Array {
 }
 export function linkedInConfig():{clientId:string,clientSecret:string} {
  assertProject();
- const clientId=Deno.env.get("LINKEDIN_CLIENT_ID")?.trim();
- const clientSecret=Deno.env.get("LINKEDIN_CLIENT_SECRET")?.trim();
+ const clientId=(Deno.env.get("LINKEDIN_CLIENT_ID")??Deno.env.get("linkedin ID"))?.trim();
+ const clientSecret=(Deno.env.get("LINKEDIN_CLIENT_SECRET")??Deno.env.get("linkedin client secret"))?.trim();
  if(!clientId||!clientSecret||!/^[A-Za-z0-9_-]{3,200}$/.test(clientId)||clientSecret.length<6)throw new Error("LinkedIn client credentials not configured");
  encryptionBytes();
  adminHeaders();
