@@ -32,9 +32,9 @@ export function previewConfig(review){
   return {path:review.previewUrl,hash:review.previewSha256,mime:review.previewUrl.endsWith(".webm")?"video/webm":"video/mp4"};
 }
 export async function verifiedPreviewBytes(bytes,expected){return (await sha256Bytes(bytes))===expected;}
-async function fetchVerifiedPreview(config){
+async function fetchVerifiedPreview(config,revision){
   const maxBytes=30*1024*1024;
-  const candidates=["https://raw.githubusercontent.com/"+REPO+"/main/"+config.path,config.path];
+  const candidates=["https://raw.githubusercontent.com/"+REPO+"/"+(revision||"main")+"/"+config.path,config.path];
   for(const src of candidates){
     try{
       const response=await fetch(src+"?v="+Date.now(),{cache:"no-store"});
@@ -119,9 +119,22 @@ export function filterTasks(data,filters,today=localDate()){
 }
 function parseWorkspace(value){if(!value||value.schema!==1||!["projects","tasks","meetings","reviews"].every(k=>Array.isArray(value[k])))throw new Error("Unsupported workspace schema");return value;}
 async function fetchJson(url){const response=await fetch(url,{cache:"no-store",headers:{Accept:"application/json"}});if(!response.ok)throw new Error("HTTP "+response.status);return response.json();}
+async function currentRef(){
+  const r=await fetchJson("https://api.github.com/repos/"+REPO+"/git/ref/heads/main?v="+Date.now());
+  if(r.ref!=="refs/heads/main"||r.object?.type!=="commit"||typeof r.object.sha!=="string"||!/^[a-f0-9]{40}$/.test(r.object.sha))throw new Error("Main revision unavailable");
+  return r.object.sha;
+}
 async function loadWorkspace(){
-  try{return {data:parseWorkspace(await fetchJson(rawURL+"?v="+Date.now())),current:true};}
-  catch(mainError){return {data:parseWorkspace(await fetchJson("data/workspace.json?v="+Date.now())),current:false};}
+  try{
+    const revision=await currentRef();
+    const file=await fetchJson("https://api.github.com/repos/"+REPO+"/contents/data/workspace.json?ref="+revision+"&v="+Date.now());
+    if(file.type!=="file"||file.encoding!=="base64"||typeof file.content!=="string")throw new Error("Invalid canonical workspace response");
+    const bytes=Uint8Array.from(atob(file.content.replace(/\s/g,"")),c=>c.charCodeAt(0));
+    return {data:parseWorkspace(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))),current:true,revision};
+  }catch(mainError){
+    try{return {data:parseWorkspace(await fetchJson("data/workspace.json?v="+Date.now())),current:false,revision:null};}
+    catch(pagesError){return {data:parseWorkspace(await fetchJson(rawURL+"?v="+Date.now())),current:false,revision:null};}
+  }
 }
 async function fetchOpenOwnerIssues(){
   const all=[];
@@ -180,7 +193,7 @@ if(typeof document!=="undefined"){
       const url=safeRepoHref(m.url);if(url)card.append(external("مشاهده صورت‌جلسه کامل ↗",url));wrap.append(card);
     }
   }
-  async function renderReviews(current,run){
+  async function renderReviews(current,run,revision){
     const wrap=byId("reviews");wrap.replaceChildren();byId("review-count").textContent=fa(workspace.reviews.length)+" نسخه";
     if(!workspace.reviews.length){addText(wrap,"div","empty","موردی برای بازبینی وجود ندارد.");return;}
     const entries=[];
@@ -200,7 +213,7 @@ if(typeof document!=="undefined"){
       try{
         const config=previewConfig(e.r);if(!config)return;
         e.previewOk=false;addText(e.preview,"p","task-notes","در حال بررسی یکپارچگی فایل پیش‌نمایش…");
-        const url=await fetchVerifiedPreview(config);
+        const url=await fetchVerifiedPreview(config,revision);
         if(run!==sequence){URL.revokeObjectURL(url);return;}
         mediaUrls.add(url);e.preview.replaceChildren();
         const v=el("video","review-preview");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=url;v.setAttribute("aria-label","پیش‌نمایش ویدیویی "+asText(e.r.title));e.preview.append(v);addText(e.preview,"p","task-notes","پیش‌نمایش نسخه؛ SHA-256 فایل با دادهٔ ثبت‌شده منطبق است.");e.previewOk=true;
@@ -215,7 +228,11 @@ if(typeof document!=="undefined"){
     if(!eligible.length)return;
     if(!current){for(const e of eligible){e.status.textContent="نسخهٔ جاری مخزن در دسترس نیست؛ وضعیت تأیید نامشخص است.";e.status.classList.add("error");}return;}
     let issues;
-    try{issues=await fetchOpenOwnerIssues();if(run!==sequence)return;}catch(err){if(run!==sequence)return;for(const e of eligible){e.status.textContent="تأیید از گیت‌هاب قابل بررسی نیست. تا تازه‌سازی موفق، این نسخه تأییدشده محسوب نمی‌شود.";e.status.classList.add("error");}return;}
+    try{
+      issues=await fetchOpenOwnerIssues();if(run!==sequence)return;
+      if(await currentRef()!==revision)throw new Error("Main changed during review");
+      if(run!==sequence)return;
+    }catch(err){if(run!==sequence)return;for(const e of eligible){e.status.textContent="نسخهٔ جاری یا تأیید از گیت‌هاب قابل بررسی نیست. تا تازه‌سازی موفق، این نسخه تأییدشده محسوب نمی‌شود.";e.status.classList.add("error");}return;}
     for(const e of eligible){
       try{
         const digest=await reviewDigest(e.r);if(run!==sequence)return;const desc=approvalDescriptor(e.r,digest);
@@ -237,7 +254,7 @@ if(typeof document!=="undefined"){
       const result=await loadWorkspace();if(run!==sequence)return;workspace=result.data;if(!workspace.projects.some(p=>p.id===selectedProject))selectedProject="all";
       const updated=Date.parse(workspace.updatedAt);byId("source").textContent=(result.current?"دادهٔ مخزن اصلی":"نسخهٔ منتشرشدهٔ Pages (ممکن است قدیمی باشد)")+" · آخرین تغییر: "+(Number.isFinite(updated)?timestampFormat.format(new Date(updated)):"نامشخص");
       if(!result.current)showMessage("ارتباط با نسخهٔ اصلی گیت‌هاب برقرار نشد. دادهٔ منتشرشده نمایش داده می‌شود؛ تأیید نسخه تا اتصال موفق غیرفعال است.");
-      statCounts();refreshProjects();refreshBranches();renderTasks();renderMeetings();byId("dashboard").hidden=false;byId("loading").hidden=true;await renderReviews(result.current,run);
+      statCounts();refreshProjects();refreshBranches();renderTasks();renderMeetings();byId("dashboard").hidden=false;byId("loading").hidden=true;await renderReviews(result.current,run,result.revision);
     }catch(err){if(run!==sequence)return;byId("loading").hidden=true;byId("dashboard").hidden=true;byId("source").textContent="دریافت داده ناموفق";showMessage("دادهٔ مشترک دریافت نشد. اتصال را بررسی کنید و دوباره «تازه‌سازی» بزنید.",true);}
     finally{if(run===sequence)button.disabled=false;}
   }
