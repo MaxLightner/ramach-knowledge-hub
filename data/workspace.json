@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-25T19:08:00Z",
+  "projects": [
+    {
+      "id": "HUB",
+      "name": "هاب دانش و مدیریت کارها"
+    },
+    {
+      "id": "BRAND",
+      "name": "برند شخصی"
+    },
+    {
+      "id": "MARKET",
+      "name": "ارتباطات و بازاریابی"
+    },
+    {
+      "id": "AUTO",
+      "name": "اتوماسیون"
+    },
+    {
+      "id": "CHANNELS",
+      "name": "کانال‌ها و جامعه محصولات"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "HUB-01",
+      "project": "HUB",
+      "title": "ذخیره‌سازی مشترک و تاریخچه تغییرات",
+      "owner": "دستیار",
+      "status": "doing",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "HUB-02",
+      "project": "HUB",
+      "title": "مدیریت وظایف و ارتباط با پروژه",
+      "owner": "دستیار",
+      "status": "doing",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "HUB-03",
+      "project": "HUB",
+      "title": "ثبت صورت‌جلسات و تصمیم‌ها",
+      "owner": "دستیار",
+      "status": "doing",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "HUB-04",
+      "project": "HUB",
+      "title": "صف بازبینی و تأیید با هویت مالک",
+      "owner": "دستیار",
+      "status": "doing",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "BRAND-01",
+      "project": "BRAND",
+      "title": "سناریوی موشن‌گرافیک برند شخصی",
+      "owner": "دستیار",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "BRAND-02",
+      "project": "BRAND",
+      "title": "تست کیفیت موشن کدنویسی‌شده",
+      "owner": "دستیار",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "BRAND-03",
+      "project": "BRAND",
+      "title": "پیش‌نویس روایت‌های لینکدین",
+      "owner": "دستیار",
+      "status": "doing",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "MARKET-01",
+      "project": "MARKET",
+      "title": "شناسایی فرصت‌ها و شرکت‌های مرتبط",
+      "owner": "دستیار",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "MARKET-02",
+      "project": "MARKET",
+      "title": "آزمایش ابزارهای مدیریت انتشار",
+      "owner": "دستیار",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "AUTO-01",
+      "project": "AUTO",
+      "title": "طراحی اتوماسیون کم‌هزینه",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "CH-01",
+      "project": "CHANNELS",
+      "title": "راه‌اندازی وب‌سایت‌های مستقل چیدو، کیچیار و آرچیار",
+      "owner": "مالک برند",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "CH-02",
+      "project": "CHANNELS",
+      "title": "راه‌اندازی و تکمیل صفحات اینستاگرام محصولات",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "CH-03",
+      "project": "CHANNELS",
+      "title": "راه‌اندازی کانال‌های تلگرام و اطلاع‌رسانی محصولات",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "CH-04",
+      "project": "CHANNELS",
+      "title": "طراحی و یکپارچه‌سازی اطلاع‌رسانی چندکاناله",
+      "owner": "دستیار",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "CH-05",
+      "project": "CHANNELS",
+      "title": "ساخت و توسعهٔ جامعه کاربران و متخصصان",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "low",
+      "due": "",
+      "notes": ""
+    }
+  ],
+  "meetings": [
+    {
+      "id": "MTG-2026-12-25",
+      "date": "2026-12-25",
+      "title": "برند شخصی، تولید محتوا و فضای تصمیم‌گیری",
+      "summary": "تمرکز بر طراحی راهکارهای دیجیتال؛ ارزیابی موشن‌گرافیک کدنویسی‌شده؛ توسعه هاب برای کار مشترک، ثبت تصمیم و تأیید محتوا.",
+      "url": "https://github.com/MaxLightner/ramach-knowledge-hub/blob/main/meetings/2026-12-25-brand-and-work-management.md",
+      "decisions": [
+        "اولویت محتوا: معرفی برند شخصی، محصولات به‌عنوان نمونهٔ حل مسئله.",
+        "هاب عمومی، بدون اطلاعات محرمانه؛ گیت‌هاب مرجع داده.",
+        "تأیید هر نسخه توسط مالک حساب؛ انتشار فقط پس از تأیید مشخص.",
+        "وب‌سایت، اینستاگرام، تلگرام و جامعهٔ محصولات به‌صورت مرحله‌ای و هماهنگ توسعه پیدا کنند."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "CONTENT-001",
+      "version": 1,
+      "project": "BRAND",
+      "title": "سناریوی معرفی برند شخصی",
+      "kind": "concept",
+      "channel": "LinkedIn",
+      "audience": "پروفایل شخصی",
+      "state": "review",
+      "format": "موشن‌گرافیک ۲۰–۳۰ ثانیه‌ای",
+      "body": "Problem → Solution → Product\n\nA complex workflow is an opportunity for better design.\n\nI design digital solutions that turn complicated processes into practical products, intelligent interfaces, and connected workflows.\n\nDesign the solution. Build the system.",
+      "notes": "این تأیید تنها اجازهٔ ادامهٔ تولید نمونهٔ ویدیو است؛ نه انتشار در شبکه اجتماعی."
+    }
+  ]
+}
