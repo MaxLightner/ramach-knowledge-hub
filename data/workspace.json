@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T19:26:31.419Z",
+  "updatedAt": "2026-12-25T19:27:10.007Z",
   "projects": [
     {
       "id": "HUB",
@@ -45,6 +45,14 @@
         {
           "id": "sales",
           "name": "فروش و خدمات مشتری"
+        },
+        {
+          "id": "marketing",
+          "name": "مارکتینگ و بازاریابی"
+        },
+        {
+          "id": "crm",
+          "name": "CRM و ارتباط با مشتریان"
         }
       ]
     }
@@ -295,6 +303,61 @@
       "priority": "medium",
       "due": "",
       "notes": "بعد از بررسی هاست و زیرساخت"
+    },
+    {
+      "id": "CHI-07",
+      "project": "CHIDO",
+      "branch": "marketing",
+      "title": "برنامه بازاریابی و سناریوهای معرفی چیدو",
+      "owner": "دستیار",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "CHI-08",
+      "project": "CHIDO",
+      "branch": "marketing",
+      "title": "طراحی و اجرای مسیر جذب فروشگاه‌های مبلمان",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "CHI-09",
+      "project": "CHIDO",
+      "branch": "crm",
+      "title": "ساخت فرایند ثبت و پیگیری مشتریان در CRM",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "CHI-10",
+      "project": "CHIDO",
+      "branch": "crm",
+      "title": "تعریف وضعیت سرنخ، مذاکره، تحویل و پیگیری بعد از فروش",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": ""
+    },
+    {
+      "id": "CHI-11",
+      "project": "CHIDO",
+      "branch": "sales",
+      "title": "ایجاد فهرست عمومی مشتریان دارای اجازه معرفی",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "notes": ""
     }
   ],
   "meetings": [
