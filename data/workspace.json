@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T19:36:34.671Z",
+  "updatedAt": "2026-12-25T19:43:46.467Z",
   "projects": [
     {
       "id": "HUB",
@@ -125,20 +125,20 @@
       "project": "BRAND",
       "title": "سناریوی موشن‌گرافیک برند شخصی",
       "owner": "دستیار",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "due": "",
-      "notes": ""
+      "notes": "سناریوی نمونهٔ ۳۲ ثانیه‌ای طراحی و برای بازبینی آماده شد."
     },
     {
       "id": "BRAND-02",
       "project": "BRAND",
       "title": "تست کیفیت موشن کدنویسی‌شده",
       "owner": "دستیار",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "due": "",
-      "notes": ""
+      "notes": "نمونهٔ موشن‌گرافیک کدنویسی‌شده تولید شد؛ نسخهٔ اولیه برای بازبینی است."
     },
     {
       "id": "BRAND-03",
@@ -503,16 +503,18 @@
   "reviews": [
     {
       "id": "CONTENT-001",
-      "version": 1,
+      "version": 2,
       "project": "BRAND",
-      "title": "سناریوی معرفی برند شخصی",
+      "title": "نمونهٔ اول موشن رزومه تصویری",
       "kind": "concept",
       "channel": "LinkedIn",
       "audience": "پروفایل شخصی",
       "state": "review",
-      "format": "موشن‌گرافیک ۲۰–۳۰ ثانیه‌ای",
-      "body": "Problem → Solution → Product\n\nA complex workflow is an opportunity for better design.\n\nI design digital solutions that turn complicated processes into practical products, intelligent interfaces, and connected workflows.\n\nDesign the solution. Build the system.",
-      "notes": "این تأیید تنها اجازهٔ ادامهٔ تولید نمونهٔ ویدیو است؛ نه انتشار در شبکه اجتماعی."
+      "format": "موشن‌گرافیک ۳۲ ثانیه‌ای · پیش‌نمایش ۵۴۰×۹۶۰",
+      "body": "نمونهٔ اولیهٔ ۳۲ ثانیه‌ای از رزومهٔ تصویری برند شخصی: روایت مسیر معماری، تصویرسازی پزشکی و طراحی محصول، سپس نمایش کیچیار و چیدو به‌عنوان نمونه‌های تبدیل مسئله به راهکار دیجیتال.\n\nهدف: بررسی روایت، ریتم، خوانایی و هویت بصری پیش از تکمیل خروجی نهایی.",
+      "notes": "این تأیید صرفاً برای بازخورد و تکمیل نمونه ویدیو در مرحله تولید است؛ مجوز انتشار، ارسال یا زمان‌بندی در شبکه اجتماعی نیست.",
+      "previewUrl": "media/brand-intro-v1.mp4",
+      "previewSha256": "d2ec71a42bf43c504acb07a34dde51973271906f392a71614fd32f16d34f1f32"
     }
   ]
 }

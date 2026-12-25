@@ -20,16 +20,78 @@ function addDays(s,count){const d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTC
 function isLate(task,today){return task.status!=="done"&&isDue(task.due)&&task.due<today;}
 function normalize(value){return asText(value).normalize("NFKC").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).toLowerCase().trim();}
 export function canonicalize(value){if(Array.isArray(value))return value.map(canonicalize);if(value!==null&&typeof value==="object"){const out=Object.create(null);for(const k of Object.keys(value).sort())out[k]=canonicalize(value[k]);return out;}return value;}
-export async function reviewDigest(review){
+export async function sha256Bytes(bytes){
   if(!globalThis.crypto?.subtle)throw new Error("Secure digest unavailable");
-  const data=new TextEncoder().encode(JSON.stringify(canonicalize(review)));
-  const hash=await globalThis.crypto.subtle.digest("SHA-256",data);
+  const hash=await globalThis.crypto.subtle.digest("SHA-256",bytes);
   return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
 }
-function eligibleReview(review){return review&&review.state==="review"&&review.kind==="concept"&&typeof review.id==="string"&&/^[A-Z0-9][A-Z0-9-]{1,79}$/.test(review.id)&&Number.isSafeInteger(review.version)&&review.version>0;}
+export async function reviewDigest(review){return sha256Bytes(new TextEncoder().encode(JSON.stringify(canonicalize(review))));}
+export function previewConfig(review){
+  if(review.previewUrl===undefined&&review.previewSha256===undefined)return null;
+  if(typeof review.previewUrl!=="string"||!/^media\/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,159}\.(mp4|webm)$/.test(review.previewUrl)||review.previewUrl.includes("..")||typeof review.previewSha256!=="string"||!/^[a-f0-9]{64}$/.test(review.previewSha256))throw new Error("Invalid preview metadata");
+  return {path:review.previewUrl,hash:review.previewSha256,mime:review.previewUrl.endsWith(".webm")?"video/webm":"video/mp4"};
+}
+export async function verifiedPreviewBytes(bytes,expected){return (await sha256Bytes(bytes))===expected;}
+async function fetchVerifiedPreview(config){
+  const maxBytes=30*1024*1024;
+  const candidates=["https://raw.githubusercontent.com/"+REPO+"/main/"+config.path,config.path];
+  for(const src of candidates){
+    try{
+      const response=await fetch(src+"?v="+Date.now(),{cache:"no-store"});
+      if(!response.ok)continue;
+      const size=Number(response.headers.get("Content-Length"));
+      if(Number.isFinite(size)&&size>maxBytes)continue;
+      const bytes=await response.arrayBuffer();
+      if(!bytes.byteLength||bytes.byteLength>maxBytes||!(await verifiedPreviewBytes(bytes,config.hash)))continue;
+      return URL.createObjectURL(new Blob([bytes],{type:config.mime}));
+    }catch{}
+  }
+  throw new Error("Preview integrity unavailable");
+}
+function zonedStamp(value){
+  if(typeof value!=="string")return NaN;
+  const m=value.match(/^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3]):([0-5]\d):([0-5]\d)(?:\.\d{1,3})?(Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/);
+  if(!m||!isDue(m[1]))return NaN;
+  return Date.parse(value);
+}
+function validAccount(channel,account){
+  if(typeof account!=="string"||account.length>200||/[\u0000-\u001f\u007f]/.test(account))return false;
+  if(channel==="LinkedIn"&&/^urn:li:(person|organization):[A-Za-z0-9_-]+$/.test(account))return true;
+  if(channel==="Instagram"&&/^@[a-zA-Z0-9._]{2,30}$/.test(account))return true;
+  if(channel==="Telegram"&&/^@[a-zA-Z0-9_]{5,32}$/.test(account))return true;
+  try{
+    const u=new URL(account);
+    if(u.protocol!=="https:"||u.username||u.password||u.port||u.search||u.hash)return false;
+    if(channel==="LinkedIn")return /^(www\.)?linkedin\.com$/.test(u.hostname)&&/^\/(in|company)\/[a-zA-Z0-9_%.-]+\/?$/.test(u.pathname);
+    if(channel==="Instagram")return /^(www\.)?instagram\.com$/.test(u.hostname)&&/^\/[a-zA-Z0-9._]{2,30}\/?$/.test(u.pathname);
+    if(channel==="Telegram")return u.hostname==="t.me"&&/^\/[a-zA-Z0-9_]{5,32}\/?$/.test(u.pathname);
+  }catch{}
+  return false;
+}
+export function publicationConfig(review){
+  if(review.kind!=="publication")return null;
+  const media=previewConfig(review);
+  if(!media||!/(?:-|_)v\d+(?:[-_.]|$)/i.test(media.path)||!["LinkedIn","Instagram","Telegram"].includes(review.channel)||!validAccount(review.channel,review.destinationAccount)||typeof review.body!=="string"||!review.body.trim()||review.body.length>10000)throw new Error("Missing exact publication scope");
+  if(review.scheduledAt!==undefined&&review.publishWindow!==undefined)throw new Error("Choose exactly one timing");
+  let timing,start,end;
+  if(review.scheduledAt!==undefined){start=end=zonedStamp(review.scheduledAt);if(!Number.isFinite(start))throw new Error("Invalid publication time");timing="scheduled "+review.scheduledAt;}
+  else{
+    const window=review.publishWindow;
+    if(!window||typeof window!=="object"||!Number.isFinite(start=zonedStamp(window.start))||!Number.isFinite(end=zonedStamp(window.end))||end<=start||end-start>7*86400000)throw new Error("Invalid publication window");
+    timing="window "+window.start+" to "+window.end;
+  }
+  return {channel:review.channel,account:review.destinationAccount,timing,start,end,media};
+}
+function eligibleReview(review){
+  if(!review||review.state!=="review"||!["concept","publication"].includes(review.kind)||typeof review.id!=="string"||!/^[A-Z0-9][A-Z0-9-]{1,79}$/.test(review.id)||!Number.isSafeInteger(review.version)||review.version<1)return false;
+  try{previewConfig(review);if(review.kind==="publication")publicationConfig(review);return true;}catch{return false;}
+}
 export function approvalDescriptor(review,digest){
   if(!eligibleReview(review)||typeof digest!=="string"||!/^[0-9a-f]{64}$/.test(digest))return null;
-  return {title:"RAMACH APPROVE "+review.id+" v"+review.version,body:["RAMACH-APPROVAL/1","repository: "+REPO,"review: "+review.id,"version: "+review.version,"kind: concept","scope: production-only","sha256: "+digest,"","I approve this exact version for producing the sample only. This is not permission to publish, post, or send content."].join("\n")};
+  const header=["RAMACH-APPROVAL/1","repository: "+REPO,"review: "+review.id,"version: "+review.version];
+  if(review.kind==="concept")return {title:"RAMACH APPROVE "+review.id+" v"+review.version,body:[...header,"kind: concept","scope: production-only","sha256: "+digest,"","I approve this exact version for producing the sample only. This is not permission to publish, post, or send content."].join("\n")};
+  const p=publicationConfig(review);
+  return {title:"RAMACH APPROVE PUBLICATION "+review.id+" v"+review.version,body:[...header,"kind: publication","scope: publication-only","platform: "+p.channel,"destination-account: "+p.account,"timing: "+p.timing,"media-path: "+p.media.path,"media-sha256: "+p.media.hash,"sha256: "+digest,"","I authorize publication of this exact approved version, caption and media, only to this specified platform and destination account at the specified time or within the specified window. No other version, destination, time, or content is approved."].join("\n")};
 }
 function normalizedBody(s){return typeof s==="string"?s.replace(/\r\n?/g,"\n").trimEnd():"";}
 export function matchesApproval(issue,descriptor){
@@ -82,6 +144,7 @@ if(typeof document!=="undefined"){
   function badge(label,key){const s=el("span","badge "+(["todo","doing","done","blocked","overdue","high","medium","low","review","approved","unknown"].includes(key)?key:"unknown"),label);return s;}
   function opt(select,value,label){const o=el("option","",label);o.value=value;select.append(o);}
   let workspace=null, selectedProject="all", sequence=0;
+  const mediaUrls=new Set();
   const projectFor=id=>workspace.projects.find(p=>p.id===id);
   const branchFor=t=>projectFor(t.project)?.branches?.find(b=>b.id===t.branch);
   function currentFilters(){return {project:selectedProject,branch:byId("branch").value||"all",status:byId("status").value,priority:byId("priority").value,due:byId("due").value,query:byId("query").value};}
@@ -124,11 +187,31 @@ if(typeof document!=="undefined"){
     for(const r of workspace.reviews){
       const card=el("article","card");const top=el("div","card-top");const meta=el("div","task-meta");addText(meta,"bdi","id",r.id);addText(meta,"bdi","version","v"+asText(r.version));addText(meta,"span","",projectFor(r.project)?.name??r.project);top.append(meta,badge(r.state==="review"?"آماده بازبینی":"وضعیت "+asText(r.state),"review"));card.append(top);addText(card,"h3","",r.title);addText(card,"p","desc",[r.channel,r.audience,r.format].filter(Boolean).join(" · "));
       const body=addText(card,"div","review-body",r.body);body.dir="auto";if(r.notes)addText(card,"div","review-notes",r.notes);
+      if(r.kind==="publication"){
+        try{
+          const p=publicationConfig(r);const s=el("div","review-scope");addText(s,"strong","","محدودهٔ دقیق انتشار");addText(s,"div","","پلتفرم: "+p.channel);const dest=addText(s,"div","","حساب مقصد: "+p.account);dest.dir="auto";const when=addText(s,"div","","زمان انتشار: "+p.timing);when.dir="auto";card.append(s);
+        }catch{addText(card,"div","review-notes","مقصد، زمان، متن یا هش رسانه کامل نیست؛ تأیید انتشار غیرفعال است.");}
+      }
+      const preview=el("div","preview-slot");card.append(preview);
       const status=addText(card,"p","review-state","در حال بررسی تأیید…");status.setAttribute("aria-live","polite");const digestNode=addText(card,"small","digest","");const actions=el("div","review-actions");card.append(actions);
-      wrap.append(card);entries.push({r,status,digestNode,actions});
+      wrap.append(card);entries.push({r,status,digestNode,actions,preview,previewOk:true});
     }
-    const eligible=entries.filter(x=>eligibleReview(x.r));
-    for(const e of entries.filter(x=>!eligibleReview(x.r)))e.status.textContent="تأیید از این مسیر برای این نوع یا وضعیت نسخه فعال نیست.";
+    await Promise.all(entries.map(async e=>{
+      try{
+        const config=previewConfig(e.r);if(!config)return;
+        e.previewOk=false;addText(e.preview,"p","task-notes","در حال بررسی یکپارچگی فایل پیش‌نمایش…");
+        const url=await fetchVerifiedPreview(config);
+        if(run!==sequence){URL.revokeObjectURL(url);return;}
+        mediaUrls.add(url);e.preview.replaceChildren();
+        const v=el("video","review-preview");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=url;v.setAttribute("aria-label","پیش‌نمایش ویدیویی "+asText(e.r.title));e.preview.append(v);addText(e.preview,"p","task-notes","پیش‌نمایش نسخه؛ SHA-256 فایل با دادهٔ ثبت‌شده منطبق است.");e.previewOk=true;
+      }catch(err){e.previewOk=false;e.preview.replaceChildren();addText(e.preview,"p","review-state error","فایل پیش‌نمایش در دسترس نیست یا هش آن با نسخه منطبق نیست؛ تأیید غیرفعال است.");}
+    }));
+    if(run!==sequence)return;
+    const configured=entries.filter(x=>eligibleReview(x.r)&&x.previewOk);
+    const eligible=configured.filter(e=>e.r.kind==="concept"||publicationConfig(e.r).end>=Date.now());
+    for(const e of entries.filter(x=>!x.previewOk))e.status.textContent="تأیید تا بررسی موفق پیش‌نمایش غیرفعال است.";
+    for(const e of entries.filter(x=>x.previewOk&&!eligibleReview(x.r)))e.status.textContent="تأیید از این مسیر برای این نوع یا وضعیت نسخه فعال نیست.";
+    for(const e of configured.filter(x=>!eligible.includes(x))){e.status.textContent="زمان یا بازهٔ انتشار گذشته است؛ تأیید غیرفعال است.";e.status.classList.add("error");}
     if(!eligible.length)return;
     if(!current){for(const e of eligible){e.status.textContent="نسخهٔ جاری مخزن در دسترس نیست؛ وضعیت تأیید نامشخص است.";e.status.classList.add("error");}return;}
     let issues;
@@ -138,18 +221,18 @@ if(typeof document!=="undefined"){
         const digest=await reviewDigest(e.r);if(run!==sequence)return;const desc=approvalDescriptor(e.r,digest);
         e.digestNode.textContent="SHA-256 نسخه: "+digest;
         const found=issues.filter(i=>matchesApproval(i,desc)).sort((a,b)=>b.number-a.number)[0];
-        if(found){e.status.classList.add("good");e.status.textContent="تأیید معتبر مالک برای تولید نمونه (نه انتشار)";e.actions.append(external("مشاهده / لغو تأیید در گیت‌هاب ↗",github+"/issues/"+found.number));}
+        if(found){e.status.classList.add("good");e.status.textContent=e.r.kind==="concept"?"تأیید معتبر مالک برای تولید نمونه (نه انتشار)":"تأیید معتبر مالک برای انتشار همین نسخه در مقصد و زمان مشخص";e.actions.append(external("مشاهده / لغو تأیید در گیت‌هاب ↗",github+"/issues/"+found.number));}
         else{
           e.status.textContent="منتظر تأیید مالک؛ هیچ Issue باز و منطبق یافت نشد.";
           const url=new URL(github+"/issues/new");url.search=new URLSearchParams({title:desc.title,body:desc.body});
-          e.actions.append(external("تأیید همین نسخه برای تولید نمونه ↗",url.href,"approve"));
+          e.actions.append(external(e.r.kind==="concept"?"تأیید همین نسخه برای تولید نمونه ↗":"تأیید انتشار همین نسخه ↗",url.href,"approve"));
           addText(e.actions,"span","task-notes","Issue عمومی را با حساب مالک ثبت کنید؛ سپس تازه‌سازی بزنید. ثبت Issue از حساب دیگری معتبر نیست.");
         }
       }catch(err){e.status.textContent="شناسهٔ دقیق نسخه قابل محاسبه نیست؛ تأیید غیرفعال است.";e.status.classList.add("error");}
     }
   }
   async function refresh(){
-    const run=++sequence;const button=byId("refresh");button.disabled=true;showMessage("");byId("loading").hidden=false;byId("dashboard").hidden=true;byId("source").textContent="در حال دریافت نسخهٔ داده…";
+    const run=++sequence;for(const url of mediaUrls)URL.revokeObjectURL(url);mediaUrls.clear();const button=byId("refresh");button.disabled=true;showMessage("");byId("loading").hidden=false;byId("dashboard").hidden=true;byId("source").textContent="در حال دریافت نسخهٔ داده…";
     try{
       const result=await loadWorkspace();if(run!==sequence)return;workspace=result.data;if(!workspace.projects.some(p=>p.id===selectedProject))selectedProject="all";
       const updated=Date.parse(workspace.updatedAt);byId("source").textContent=(result.current?"دادهٔ مخزن اصلی":"نسخهٔ منتشرشدهٔ Pages (ممکن است قدیمی باشد)")+" · آخرین تغییر: "+(Number.isFinite(updated)?timestampFormat.format(new Date(updated)):"نامشخص");
