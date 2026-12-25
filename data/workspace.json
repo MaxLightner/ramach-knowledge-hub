@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T20:10:31.660Z",
+  "updatedAt": "2026-12-25T21:00:00Z",
   "projects": [
     {
       "id": "HUB",
@@ -167,12 +167,12 @@
     {
       "id": "MARKET-02",
       "project": "MARKET",
-      "title": "آزمایش ابزارهای مدیریت انتشار",
+      "title": "راه‌اندازی ناشر خصوصی راماچ",
       "owner": "دستیار",
-      "status": "todo",
+      "status": "doing",
       "priority": "medium",
       "due": "",
-      "notes": ""
+      "notes": "ساخت پروژهٔ مستقل Supabase، صف خصوصی با تأیید مالک، دو مسیر اتصال رسمی LinkedIn؛ انتشار تا آزمون کامل و تأیید مقصد غیرفعال است."
     },
     {
       "id": "AUTO-01",
@@ -464,29 +464,29 @@
       "status": "done",
       "priority": "high",
       "due": "",
-      "notes": "مقایسه نسخهٔ AI Studio با main و تفکیک تغییرات تکمیل شد؛ نتیجه در PR مرور https://github.com/MaxLightner/poyara-crm/pull/22 . نسخهٔ native و main دست‌نخورده‌اند."
+      "notes": "مقایسه نسخهٔ AI Studio و نسخهٔ اصلی تکمیل شد؛ نسخهٔ اصلی محفوظ."
     },
     {
       "id": "CRM-02",
       "project": "POYARA",
       "branch": "dev",
-      "title": "آماده‌سازی شاخه مرور و آزمون وب",
+      "title": "ادغام شاخهٔ مرور و امکانات CRM تیمی",
       "owner": "دستیار",
       "status": "done",
       "priority": "high",
       "due": "",
-      "notes": "شاخهٔ review/ai-studio-poyara-web-preview و PR پیش‌نویس https://github.com/MaxLightner/poyara-crm/pull/22 آماده شد؛ ۹/۹ تست، lint، build و آزمون API محلی موفق. نسخهٔ native و main تغییر نکرده‌اند؛ ادغام production انجام نشده است."
+      "notes": "نسخهٔ ادغام‌شدهٔ آزمایشی با مدیریت پروژه و تیم، دسترسی تفکیک‌شده، ایمپورت انتخابی مخاطب و کنترل تکراری‌ها؛ ۱۰ تست نرم‌افزاری موفق. شاخهٔ اصلی بدون تغییر."
     },
     {
       "id": "CRM-03",
       "project": "POYARA",
       "branch": "release",
-      "title": "تست نسخه وب و اندروید و تعیین تکلیف انتشار",
+      "title": "ساخت اپ و تست نسخهٔ CRM روی دستگاه",
       "owner": "دستیار",
-      "status": "blocked",
+      "status": "todo",
       "priority": "high",
       "due": "",
-      "notes": "پیش از انتشار، احراز هویت و مجوز واقعی، طراحی مهاجرت داده، HTTPS متعلق به مالک، بازبینی پل Android، آزمون بصری مرورگر و آزمون دستگاه واقعی لازم است؛ هیچ APK، انتشار یا merge انجام نشده است."
+      "notes": "مرحلهٔ بعد: ساخت APK، استقرار آزمایشی، آزمون دستگاه، آفلاین، مدیریت تماس صوتی گروهی و مهاجرت داده‌های آزمایشی. فعلاً هیچ انتشار یا دادهٔ واقعی منتقل نشود."
     },
     {
       "id": "INV-04",
