@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T19:43:46.467Z",
+  "updatedAt": "2026-12-25T19:48:07.232Z",
   "projects": [
     {
       "id": "HUB",
@@ -85,10 +85,10 @@
       "project": "HUB",
       "title": "ذخیره‌سازی مشترک و تاریخچه تغییرات",
       "owner": "دستیار",
-      "status": "doing",
+      "status": "done",
       "priority": "high",
       "due": "",
-      "notes": ""
+      "notes": "دادهٔ مشترک نسخه‌بندی‌شده در GitHub؛ خواندن commit دقیق main و تاریخچه در داشبورد زنده تأیید شد."
     },
     {
       "id": "HUB-02",
@@ -98,27 +98,27 @@
       "status": "doing",
       "priority": "high",
       "due": "",
-      "notes": ""
+      "notes": "فیلتر پروژه، شاخه، اولویت، وضعیت و مهلت در داشبورد زنده کار می‌کند. ویرایش مشترک فعلاً با ویرایشگر GitHub JSON است؛ فرم‌های مستقیم و تجربهٔ شبیه ابزار مدیریت وظایف هنوز باقی است."
     },
     {
       "id": "HUB-03",
       "project": "HUB",
       "title": "ثبت صورت‌جلسات و تصمیم‌ها",
       "owner": "دستیار",
-      "status": "doing",
+      "status": "done",
       "priority": "high",
       "due": "",
-      "notes": ""
+      "notes": "صورت‌جلسه، خلاصه و تصمیم‌ها در داشبورد زنده با لینک سند کامل تأیید شد."
     },
     {
       "id": "HUB-04",
       "project": "HUB",
       "title": "صف بازبینی و تأیید با هویت مالک",
       "owner": "دستیار",
-      "status": "doing",
+      "status": "done",
       "priority": "high",
       "due": "",
-      "notes": ""
+      "notes": "MVP صف بازبینی، پخش پیش‌نمایش با بررسی SHA-256، و لینک Issue تأیید مالک روی نسخهٔ دقیق در سایت زنده تأیید شد؛ ثبت واقعی تأیید باید توسط مالک انجام شود. انتشار مستقل و فقط پس از تأیید نهایی."
     },
     {
       "id": "BRAND-01",
@@ -457,21 +457,21 @@
       "branch": "dev",
       "title": "مقایسه نسخهٔ AI Studio با آخرین نسخه گیت‌هاب",
       "owner": "دستیار",
-      "status": "doing",
+      "status": "done",
       "priority": "high",
       "due": "",
-      "notes": "ادغام فقط تغییرات لازم و حفظ قابلیت‌های فعلی."
+      "notes": "مقایسه نسخهٔ AI Studio با main و تفکیک تغییرات تکمیل شد؛ نتیجه در PR مرور https://github.com/MaxLightner/poyara-crm/pull/22 . نسخهٔ native و main دست‌نخورده‌اند."
     },
     {
       "id": "CRM-02",
       "project": "POYARA",
       "branch": "dev",
-      "title": "تکمیل ادغام در شاخهٔ جدا و بررسی رگرسیون",
+      "title": "آماده‌سازی شاخه مرور و آزمون وب",
       "owner": "دستیار",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "due": "",
-      "notes": "پس از شناسایی تغییرات؛ نسخهٔ اصلی تا بررسی دست‌نخورده بماند."
+      "notes": "شاخهٔ review/ai-studio-poyara-web-preview و PR پیش‌نویس https://github.com/MaxLightner/poyara-crm/pull/22 آماده شد؛ ۹/۹ تست، lint، build و آزمون API محلی موفق. نسخهٔ native و main تغییر نکرده‌اند؛ ادغام production انجام نشده است."
     },
     {
       "id": "CRM-03",
@@ -479,10 +479,10 @@
       "branch": "release",
       "title": "تست نسخه وب و اندروید و تعیین تکلیف انتشار",
       "owner": "دستیار",
-      "status": "todo",
+      "status": "blocked",
       "priority": "high",
       "due": "",
-      "notes": "پس از ادغام و کنترل کیفیت."
+      "notes": "پیش از انتشار، احراز هویت و مجوز واقعی، طراحی مهاجرت داده، HTTPS متعلق به مالک، بازبینی پل Android، آزمون بصری مرورگر و آزمون دستگاه واقعی لازم است؛ هیچ APK، انتشار یا merge انجام نشده است."
     }
   ],
   "meetings": [
