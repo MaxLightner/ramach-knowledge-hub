@@ -37,7 +37,7 @@ begin
  insert into team_private.invites(hash,member_id,expires_at) values(encode(extensions.digest(k,'sha256'),'hex'),m,now()+interval '24 hours');
  return jsonb_build_object('member_id',m,'link','https://t.me/RamachTaskAssistantBot?start='||k,'expires_at',now()+interval '24 hours');
 end $$;
-create function public.team_owner_member(p_id uuid,p_action text,p_telegram_user bigint default null) returns boolean language plpgsql security definer set search_path='' as $
+create function public.team_owner_member(p_id uuid,p_action text,p_telegram_user bigint default null) returns boolean language plpgsql security definer set search_path='' as $$
 declare changed boolean;
 begin
  if not team_private.owner_session() then raise exception 'not authorized'; end if;
@@ -114,7 +114,12 @@ begin
  if m.state is distinct from 'active' then return null; end if;
  if p_text='/tasks' then
  select string_agg('• '||x.title||' ['||x.state||']'||E'\n'||x.id::text,E'\n\n') into reply from (select id,title,state from team_private.tasks where member_id=m.id and state<>'done' order by created_at desc limit 8) x;
- return coalesce(reply,'وظیفهٔ باز نداری.')||E'\n\n/status CODE doing|done|blocked\n/report CODE متن گزارش';
+ return coalesce(reply,'وظیفهٔ باز نداری.')||E'\n\n/task CODE برای شرح و موعد\n/status CODE doing|done|blocked\n/report CODE متن گزارش';
+ end if;
+ if p_text ~* '^/task [a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' then
+ tid:=split_part(p_text,' ',2)::uuid;
+ select 'وظیفه: '||t.title||E'\nوضعیت: '||t.state||E'\nموعد (تهران): '||coalesce(to_char(t.due_at at time zone 'Asia/Tehran','YYYY-MM-DD HH24:MI'),'بدون موعد')||E'\nشرح:\n'||t.detail||E'\nکد: '||t.id::text into reply from team_private.tasks t where t.id=tid and t.member_id=m.id;
+ return coalesce(reply,'کد وظیفه معتبر نیست.');
  end if;
  if p_text ~ '^/(status|report) [0-9a-fA-F-]{36} ' then
  cmd:=split_part(p_text,' ',1); v:=split_part(p_text,' ',2);
@@ -126,7 +131,7 @@ begin
  if cmd='/report' and length(arg) between 1 and 1000 then insert into team_private.reports(task_id,member_id,body) values(tid,m.id,arg); return 'گزارش ثبت شد.'; end if;
  return 'دستور یا متن نامعتبر است.';
  end if;
- return 'دستورها: /tasks ، /status CODE doing|done|blocked ، /report CODE متن گزارش';
+ return 'دستورها: /tasks ، /task CODE ، /status CODE doing|done|blocked ، /report CODE متن گزارش';
 end $$;
 revoke all on all functions in schema team_private from public,anon,authenticated,service_role;
 do $$declare f record; begin for f in select p.oid::regprocedure as sig,p.proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like 'team_%' loop execute format('revoke all on function %s from public,anon,authenticated,service_role',f.sig); execute format('grant execute on function %s to %I',f.sig,case when f.proname like 'team_owner_%' then 'authenticated' else 'service_role' end); end loop; end $$;
