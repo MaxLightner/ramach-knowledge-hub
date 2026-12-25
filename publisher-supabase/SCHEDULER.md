@@ -44,3 +44,9 @@ References:
 - Supabase scheduled Edge Functions: https://supabase.com/docs/guides/functions/schedule-functions
 - Supabase pg_net: https://supabase.com/docs/guides/database/extensions/pg_net
 - Supabase RLS: https://supabase.com/docs/guides/database/postgres/row-level-security
+
+## Dashboard
+The UI provides separate review (held only) and exact public LinkedIn text publication authorization actions. The confirmation displays caption, author URN, public visibility, and exact UTC/Tehran window. It will not authorize media. UI source keeps only a same-tab access JWT for at most 15 minutes, never refresh tokens or passwords, confirms Auth and owner RPC on restore, and opens LinkedIn consent in a separate tab. Do not merge dashboard UI before deploying the scheduler migration, as its new owner-only queries depend on that schema.
+
+## Verification recorded during development
+Twelve mocked worker scenarios passed (no valid headers, denied/replayed nonce, idle, begin gate denied, exact one successful mocked POST, missing provider ID, definite 429, ambiguous 500, timeout, decrypt failure without a send, encoded ID, and mismatched visibility). Browser script syntax and static no-localStorage/no-innerHTML checks passed. These are not actual LinkedIn posting tests; no real provider publication was attempted.
