@@ -58,3 +58,9 @@ select count(*) as queued_jobs from public.publisher_jobs;
 - Supabase Edge Functions auth: https://supabase.com/docs/guides/functions/auth
 - Supabase secrets: https://supabase.com/docs/guides/functions/secrets
 - Supabase RLS: https://supabase.com/docs/guides/database/postgres/row-level-security
+
+## Private dashboard route (source-ready, not yet merged)
+
+`publisher.html` is a generic static login shell, not a data file. It calls this exact Supabase Auth and Data API only after sign-in, checks the owner RPC, and stores the session access token in memory only (cleared on sign-out, navigation, or back-forward-cache restoration). Password is posted only to the official project Auth URL. No signup, persisted token, draft content, service key, or OAuth client secret is included. Configure `publisher-config.js` with the *publishable* project's key (modern `sb_publishable_...` preferred, legacy JWT is accepted only with `role: anon`). A blank config leaves sign-in disabled. The authenticated user can create draft titles, add exact text versions for verified connected accounts, inspect immutable digests, approve the exact details into the held queue, and revoke. Video/media upload endpoint and publisher worker are still intentionally absent.
+
+After backend isolation and owner enrollment are verified, the route can be opened at `/publisher-supabase/publisher.html` on the existing GitHub Pages origin; the existing homepage and public workspace remain unchanged. Do not publish the static route with a service-role/secret key under any circumstance.

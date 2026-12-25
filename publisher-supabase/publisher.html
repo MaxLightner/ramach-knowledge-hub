@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://siagiqpnozynunfeavcv.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ناشر خصوصی راماچ</title>
+<style>
+:root{font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:#193c34;background:#eef5f0;line-height:1.8;--forest:#143f37;--border:#d5e5dc;--muted:#5e746a;--white:#fff;--accent:#116957}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}a{color:inherit}input,select,textarea,button{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:bold}button.secondary{background:#eaf4ef;color:#145548;border:1px solid #badacc}button.danger{color:#a1323c;background:#fcebed;border:1px solid #edcbd0}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #66b59d;outline-offset:3px}header{padding:18px clamp(18px,5vw,60px);background:var(--forest);color:white;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:20px}.tag{display:inline-block;font-size:12px;background:#e8f3ed;color:#165849;padding:3px 9px;border-radius:20px}header .tag{background:#315b50;color:#cdece0}main{max-width:1200px;margin:auto;padding:24px clamp(15px,4vw,52px) 48px}.panel{background:#fff;border:1px solid var(--border);padding:20px;border-radius:16px;min-width:0;margin:15px 0;box-shadow:0 4px 20px #22443906}.login{max-width:500px;margin:25px auto}.warning{background:#fff3de;color:#745322;border:1px solid #f2d7a0;border-radius:10px;padding:12px;margin:12px 0;font-size:13px}.info{color:var(--muted);font-size:13px}.error{color:#a32e3a;background:#fdebed;border-radius:9px;padding:10px 12px;margin:10px 0}.success{color:#195f38;background:#e5f4e8;border-radius:9px;padding:10px 12px;margin:10px 0}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tools h2{margin:0 auto 0 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form{display:grid;gap:12px}label{display:grid;gap:5px;color:var(--ink);font-size:13px;font-weight:bold}input,textarea,select{padding:10px;border:1px solid #c3d8ca;border-radius:9px;background:#f8fbf8;width:100%;min-width:0;font-weight:normal;color:#18382f}textarea{min-height:120px;resize:vertical}input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}.check{display:flex;gap:10px;align-items:flex-start}.item{border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0;background:#fafcfb}.item h3{font-size:15px;margin:0 0 5px}.item p{margin:6px 0}.caption{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff6f0;border-inline-start:3px solid #8abfa4;border-radius:9px;padding:12px;font-size:14px}.mono{direction:ltr;font-family:monospace;overflow-wrap:anywhere;font-size:11px;display:block}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row .tag{background:#eaf3eb}.row .tag.held{background:#fff0d8;color:#895b16}.row .tag.cancelled{background:#f9e6e9;color:#91323f}dialog{border:1px solid var(--border);border-radius:14px;width:min(92vw,720px);max-height:90vh;overflow:auto;padding:20px;color:#18382f;background:white}dialog::backdrop{background:#15372bad}h1{font-size:30px;margin:0}h2{font-size:18px;margin:0 0 12px}@media(max-width:750px){.grid{grid-template-columns:1fr}.panel{padding:16px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div><strong>ناشر خصوصی راماچ</strong> <span class="tag">MVP · صف نگه‌داشته‌شده</span></div><a href="../workspace.html">بازگشت به هاب دانش ↗</a></header>
+<main>
+<h1>پیش‌نویس، نسخه و زمان انتشار</h1><p class="info">این پوسته عمومی است؛ هیچ داده‌ای قبل از احراز هویت و بررسی مالک از Supabase خوانده نمی‌شود. انتشار واقعی در این نسخه غیرفعال است.</p>
+<div id="config-warning" class="warning" hidden>کلید عمومی پروژه هنوز تنظیم نشده است. این صفحه برای راه‌اندازی توسط مدیر آماده است.</div>
+<section class="panel login" id="login">
+<h2>ورود مالک</h2>
+<p class="info">فقط ایمیل و رمز حساب Auth این پروژه را در این فرم وارد کنید. ارسال مستقیم به Supabase انجام می‌شود و رمز یا نشست در مرورگر ذخیره دائمی نمی‌شود.</p>
+<form id="login-form" class="form" method="post"><label>ایمیل <input id="email" type="email" autocomplete="username" required dir="ltr"></label><label>گذرواژه <input id="password" type="password" autocomplete="current-password" required></label><button type="submit" id="login-button">ورود امن</button></form>
+<p id="login-error" role="status" class="error" hidden></p>
+</section>
+<section id="app" hidden aria-label="فضای خصوصی مالک">
+<div class="panel tools"><h2>مالک احرازشده</h2><button id="refresh" type="button" class="secondary">تازه‌سازی</button><button id="logout" type="button" class="secondary">خروج</button></div>
+<div class="warning">در این مرحله حتی با ثبت تأیید، کار انتشار در وضعیت held می‌ماند؛ هیچ عامل انتشار یا Cron فعالی وجود ندارد.</div>
+<p id="app-message" role="status" hidden></p>
+<div class="grid">
+<section class="panel"><h2>حساب‌های لینکدین</h2><p class="info">اتصال فقط از OAuth رسمی لینکدین انجام می‌شود. مسیر اتصال حساب شخصی است، نه صفحه شرکت.</p><button id="connect-linkedin" type="button">اتصال حساب لینکدین ↗</button><div id="accounts"></div></section>
+<section class="panel"><h2>پیش‌نویس جدید</h2><form id="draft-form" class="form"><label>عنوان <input id="draft-title" maxlength="160" required></label><button type="submit">افزودن پیش‌نویس</button></form><div id="drafts"></div></section>
+</div>
+<section class="panel"><h2>نسخهٔ جدید پیش‌نویس متنی</h2><p class="info">رسانه و پیام خارجی از این صفحه بارگذاری یا ارسال نمی‌شوند. حساب و زمان دقیق بخشی از اثرانگشت نسخه هستند.</p>
+<form id="version-form" class="form"><div class="grid"><label>پیش‌نویس<select id="draft-select" required></select></label><label>حساب دقیق مقصد<select id="account-select" required></select></label></div><label>متن نهایی کپشن<textarea id="caption" maxlength="3000" required></textarea></label><div class="grid"><label>زمان دقیق از (منطقه زمانی دستگاه)<input id="scheduled" type="datetime-local" required></label><label>پایان مهلت مجاز (حداکثر ۲۴ ساعت)<input id="deadline" type="datetime-local" required></label></div><p id="timing-preview" class="mono info" aria-live="polite"></p><button id="version-submit" type="submit">ثبت نسخهٔ جدید</button></form>
+</section>
+<section class="panel"><h2>نسخه‌ها و تأییدهای خصوصی</h2><div id="versions"></div></section>
+<section class="panel"><h2>صف انتظار اجرا</h2><div id="jobs"></div></section>
+</section>
+</main>
+<dialog id="approval-modal"><h2>تأیید دقیق نسخه</h2><div id="approval-preview"></div><label class="check"><input type="checkbox" id="approval-check"> همین کپشن، حساب و زمان را تأیید می‌کنم. می‌دانم کار فقط در صف held ثبت می‌شود و هیچ انتشار واقعی فعلاً انجام نمی‌شود.</label><div class="tools"><button id="confirm-approval" type="button" disabled>ثبت تأیید</button><button id="cancel-approval" type="button" class="secondary">بازگشت</button></div></dialog>
+<script type="module" src="publisher-ui.js"></script>
+</body>
+</html>
