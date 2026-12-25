@@ -43,7 +43,7 @@ function clearPrivate(preserveSaved=false){
  if(!preserveSaved)removeSaved();
  if(expiryTimer!==null)clearTimeout(expiryTimer);
  expiryTimer=null;token=null;sessionExpiry=0;pendingApproval=null;pendingPublication=null;snapshot=null;els.app.hidden=true;els.login.hidden=false;
- for(const id of ["accounts","drafts","versions","jobs","draft-select","account-select","approval-preview","publication-preview","oauth-link"])$(id).replaceChildren();
+ for(const id of ["accounts","drafts","versions","jobs","video-jobs","draft-select","account-select","approval-preview","publication-preview","oauth-link"])$(id).replaceChildren();
  $("caption").value="";$("draft-title").value="";$("email").value="";$("password").value="";$("scheduled").value="";$("deadline").value="";$("timing-preview").textContent="";
  if($("approval-modal").open)$("approval-modal").close();if($("publication-modal").open)$("publication-modal").close();
 }
@@ -101,13 +101,13 @@ $("hub-back").addEventListener("click",()=>clearPrivate());
 function table(name,sort){return api("/rest/v1/"+name+"?select=*&order="+sort);}
 async function refresh(){
  const session=token;await assertOwner();
- const [accounts,drafts,versions,approvals,jobs,revocations,publicationAuthorizations,schedulerEnabled]=await Promise.all([
+ const [accounts,drafts,versions,approvals,jobs,revocations,publicationAuthorizations,schedulerEnabled,videoJobs]=await Promise.all([
   table("publisher_accounts","connected_at.desc"),table("publisher_drafts","created_at.desc"),table("publisher_versions","created_at.desc"),
-  table("publisher_approvals","approved_at.desc"),table("publisher_jobs","created_at.desc"),table("publisher_revocations","revoked_at.desc"),table("publisher_publication_authorizations","authorized_at.desc"),api("/rest/v1/rpc/publisher_scheduler_status",{method:"POST",body:{}})
+  table("publisher_approvals","approved_at.desc"),table("publisher_jobs","created_at.desc"),table("publisher_revocations","revoked_at.desc"),table("publisher_publication_authorizations","authorized_at.desc"),api("/rest/v1/rpc/publisher_scheduler_status",{method:"POST",body:{}}),table("publisher_video_jobs","approved_at.desc").catch(()=>null)
  ]);
  if(![accounts,drafts,versions,approvals,jobs,revocations,publicationAuthorizations].every(Array.isArray)||typeof schedulerEnabled!=="boolean")throw new Error("invalid result");
  if(!session||token!==session)throw new Error("session ended or changed");
- snapshot={accounts,drafts,versions,approvals,jobs,revocations,publicationAuthorizations,schedulerEnabled};render();
+ snapshot={accounts,drafts,versions,approvals,jobs,revocations,publicationAuthorizations,schedulerEnabled,videoJobs};render();
 }
 $("refresh").addEventListener("click",async()=>{try{await refresh();message("داده‌ها تازه‌سازی شدند.","success");}catch{message("تازه‌سازی امن ممکن نیست.");}});
 function selectOptions(node,rows,field){const old=node.value;node.replaceChildren();for(const item of rows){const o=make("option",field(item));o.value=item.id;node.append(o);}if(rows.some(x=>x.id===old))node.value=old;node.disabled=!rows.length;}
@@ -159,6 +159,16 @@ function render(){
  add(card,"p",j.note,"info");
  if(j.provider_status)add(card,"p","LinkedIn HTTP "+j.provider_status,"mono");if(j.provider_post_urn&&/^urn:li:(share|ugcPost):[0-9]+$/.test(j.provider_post_urn)){const link=add(card,"a","مشاهده پست تأییدشده در لینکدین ↗","info");link.href="https://www.linkedin.com/feed/update/"+encodeURIComponent(j.provider_post_urn)+"/";link.target="_blank";link.rel="noopener noreferrer";}
  if(j.state==="uncertain")add(card,"p","ممکن است پست در لینکدین ساخته شده باشد. قبل از ایجاد نسخهٔ جایگزین، حساب مقصد را دستی بررسی کنید.","warning");}
+ const videos=$("video-jobs");videos.replaceChildren();
+ if(!Array.isArray(d.videoJobs))add(videos,"p","صف ویدیویی هنوز در دسترس نیست.","info");
+ else if(!d.videoJobs.length)add(videos,"p","صف ویدیویی خالی است.","info");
+ else for(const j of d.videoJobs){const card=add(videos,"article",undefined,"item");add(card,"strong",j.title);add(card,"div",j.caption,"caption").dir="auto";add(card,"p","مقصد: "+(d.accounts.find(x=>x.id===j.account_id)?.display_name??j.destination_urn),"info");add(card,"p","از "+dateText(j.scheduled_at)+" تا "+dateText(j.publish_before),"info");add(card,"p","SHA-256: "+j.sha256,"mono");
+ const states={awaiting_media:"در انتظار دریافت فایل خصوصی",staging:"در حال ذخیره خصوصی",queued:"فایل تأییدشده؛ زمان‌بندی شده",uploading:"آماده‌سازی ویدیو در لینکدین (بدون انتشار)",processing:"در حال پردازش ویدیو",ready:"آماده برای زمان انتشار",checking:"بررسی نهایی",attempting:"درخواست انتشار در جریان",succeeded:"✅ منتشرشده (تأیید لینکدین)",failed:"ناموفق؛ بدون تکرار خودکار",uncertain:"نامشخص؛ بررسی دستی",expired:"مهلت گذشته",cancelled:"لغوشده"};
+ add(card,"span",states[j.state]??"نامشخص","tag "+j.state);if(j.outcome)add(card,"p",j.outcome,"mono");
+ if(j.provider_post&&/^urn:li:(share|ugcPost):[0-9]+$/.test(j.provider_post)){const link=add(card,"a","مشاهده پست تأییدشده ↗","info");link.href="https://www.linkedin.com/feed/update/"+encodeURIComponent(j.provider_post)+"/";link.target="_blank";link.rel="noopener noreferrer";}
+ if(["awaiting_media","staging","queued","uploading","processing","ready","checking"].includes(j.state)){const btn=add(card,"button","لغو انتشار ویدیو","secondary");btn.addEventListener("click",async()=>{if(!window.confirm("زمان‌بندی همین ویدیو لغو شود؟"))return;try{await assertOwner();if(await api("/rest/v1/rpc/video_owner_cancel",{method:"POST",body:{p_job:j.id}})!==true)throw Error("not cancelled");await refresh();message("انتشار ویدیویی لغو شد.","success");}catch{message("لغو تأیید نشد؛ وضعیت صف را بررسی کنید.");}});}
+ }
+
 }
 async function create(tableName,body){await assertOwner();return api("/rest/v1/"+tableName,{method:"POST",headers:{Prefer:"return=minimal"},body});}
 $("draft-form").addEventListener("submit",async e=>{e.preventDefault();try{await create("publisher_drafts",{title:$("draft-title").value.trim()});$("draft-title").value="";await refresh();message("پیش‌نویس ثبت شد.","success");}catch{message("پیش‌نویس ثبت نشد.");}});
