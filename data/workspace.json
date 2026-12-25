@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T19:32:37.970Z",
+  "updatedAt": "2026-12-25T19:36:34.671Z",
   "projects": [
     {
       "id": "HUB",
@@ -63,6 +63,20 @@
     {
       "id": "INVEST",
       "name": "سرمایه‌گذاران و اعتمادسازی"
+    },
+    {
+      "id": "POYARA",
+      "name": "Poyara CRM",
+      "branches": [
+        {
+          "id": "dev",
+          "name": "توسعه و ادغام"
+        },
+        {
+          "id": "release",
+          "name": "آزمون و آماده‌سازی نسخه"
+        }
+      ]
     }
   ],
   "tasks": [
@@ -436,6 +450,39 @@
       "priority": "medium",
       "due": "",
       "notes": "تمرکز اولیه جذب همکار ایرانی؛ نسخه انگلیسی در مرحله بعد."
+    },
+    {
+      "id": "CRM-01",
+      "project": "POYARA",
+      "branch": "dev",
+      "title": "مقایسه نسخهٔ AI Studio با آخرین نسخه گیت‌هاب",
+      "owner": "دستیار",
+      "status": "doing",
+      "priority": "high",
+      "due": "",
+      "notes": "ادغام فقط تغییرات لازم و حفظ قابلیت‌های فعلی."
+    },
+    {
+      "id": "CRM-02",
+      "project": "POYARA",
+      "branch": "dev",
+      "title": "تکمیل ادغام در شاخهٔ جدا و بررسی رگرسیون",
+      "owner": "دستیار",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": "پس از شناسایی تغییرات؛ نسخهٔ اصلی تا بررسی دست‌نخورده بماند."
+    },
+    {
+      "id": "CRM-03",
+      "project": "POYARA",
+      "branch": "release",
+      "title": "تست نسخه وب و اندروید و تعیین تکلیف انتشار",
+      "owner": "دستیار",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": "پس از ادغام و کنترل کیفیت."
     }
   ],
   "meetings": [
