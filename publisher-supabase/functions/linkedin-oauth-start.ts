@@ -7,7 +7,7 @@ Deno.serve(async req=>{
  const user=await currentUser(req);
  if(!user)return json({error:"Confirmed owner sign-in required"},401,true);
  let clientId:string;
- try{clientId=linkedInConfig().clientId;}catch{return json({error:"LinkedIn connection setup is disabled until private secrets are configured."},503,true);}
+ try{clientId=linkedInConfig().clientId;}catch(e){const allowed=["Project configuration mismatch","LinkedIn client credentials not configured","Token encryption key missing","Token encryption key invalid","Admin key missing"];const reason=e instanceof Error&&allowed.includes(e.message)?e.message:"Configuration check failed";console.warn("publisher_config_check: "+reason);return json({error:"LinkedIn setup incomplete",reason},503,true);}
  try{
   const state=randomState();
   const ok=await adminRpc("publisher_issue_linkedin_state",{p_owner:user,p_state_hash:await stateHash(state)});
@@ -15,5 +15,5 @@ Deno.serve(async req=>{
   const url=new URL("https://www.linkedin.com/oauth/v2/authorization");
   url.search=new URLSearchParams({response_type:"code",client_id:clientId,redirect_uri:REDIRECT_URI,state,scope:LINKEDIN_SCOPE}).toString();
   return json({authorizationUrl:url.href},200,true);
- }catch{return json({error:"Unable to start the connection securely."},503,true);}
+ }catch{console.warn("publisher_config_check: server state RPC failed");return json({error:"Unable to start the connection securely."},503,true);}
 });
