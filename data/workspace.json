@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T19:23:51.293Z",
+  "updatedAt": "2026-12-25T19:26:31.419Z",
   "projects": [
     {
       "id": "HUB",
@@ -25,6 +25,28 @@
     {
       "id": "WEBSITE",
       "name": "وب‌سایت و هویت بصری راماچ"
+    },
+    {
+      "id": "CHIDO",
+      "name": "چیدو",
+      "branches": [
+        {
+          "id": "delivery",
+          "name": "تولید محتوا و تحویل مشتری"
+        },
+        {
+          "id": "product",
+          "name": "توسعه محصول"
+        },
+        {
+          "id": "infra",
+          "name": "زیرساخت و پرداخت"
+        },
+        {
+          "id": "sales",
+          "name": "فروش و خدمات مشتری"
+        }
+      ]
     }
   ],
   "tasks": [
@@ -207,6 +229,72 @@
       "priority": "medium",
       "due": "",
       "notes": ""
+    },
+    {
+      "id": "CHI-01",
+      "project": "CHIDO",
+      "branch": "delivery",
+      "title": "عکاسی محصولات مبلمان برای آماده‌سازی کتابخانه",
+      "owner": "مالک برند",
+      "status": "todo",
+      "priority": "high",
+      "due": "2026-12-26",
+      "notes": "جزئیات مشتری در پیگیری خصوصی نگهداری شود."
+    },
+    {
+      "id": "CHI-02",
+      "project": "CHIDO",
+      "branch": "delivery",
+      "title": "دریافت تصاویر، کنترل کیفیت و آماده‌سازی مدل‌ها",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": "وابسته به CHI-01"
+    },
+    {
+      "id": "CHI-03",
+      "project": "CHIDO",
+      "branch": "delivery",
+      "title": "افزودن مدل‌ها به اپلیکیشن و آزمون تحویل",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": "وابسته به CHI-02"
+    },
+    {
+      "id": "CHI-04",
+      "project": "CHIDO",
+      "branch": "delivery",
+      "title": "تحویل نسخهٔ آمادهٔ مشتری و بررسی بازخورد",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": "وابسته به CHI-03"
+    },
+    {
+      "id": "CHI-05",
+      "project": "CHIDO",
+      "branch": "infra",
+      "title": "انتقال سایت به هاست داخلی",
+      "owner": "مسئول فنی",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "notes": "وضعیت انتقال نیازمند بررسی است."
+    },
+    {
+      "id": "CHI-06",
+      "project": "CHIDO",
+      "branch": "infra",
+      "title": "اتصال درگاه پرداخت آنلاین و فرایند مدیریت حساب مشتریان",
+      "owner": "مشترک",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "notes": "بعد از بررسی هاست و زیرساخت"
     }
   ],
   "meetings": [
