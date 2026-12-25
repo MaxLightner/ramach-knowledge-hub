@@ -1,13 +1,16 @@
-# Ramach Publisher — secure foundation (not a live publisher)
+# Ramach Publisher — deployed secure foundation (publication disabled)
 
-Target exactly **Ramach Publisher**: Supabase project ref `siagiqpnozynunfeavcv`, URL `https://siagiqpnozynunfeavcv.supabase.co`. Do not run against any other project. This reviewed source contains no account IDs, access token, customer data, draft content, or client secret.
+Target exactly **Ramach Publisher**: Supabase project ref `siagiqpnozynunfeavcv`, URL `https://siagiqpnozynunfeavcv.supabase.co`. Do not run against any other project. This reviewed source contains no account IDs, access token, customer data, draft content, or client secret. The Supabase project publishable key is intentionally public and must not be confused with a privileged API key.
+
+## Verified deployment status
+The authorized root connector applied the migration in this project and deployed `linkedin-oauth-start` and `linkedin-oauth-callback` as ACTIVE. Root verified RLS on all seven public tables, anonymous reads denied, owner count 0, queue jobs 0, and direct client state/token/digest/queue writes denied. Independent unauthenticated HTTPS checks: callback without state HTTP 400; start without session HTTP 401; public-key anonymous draft read HTTP 401; public-key anonymous owner RPC HTTP 401. Owner enrollment and actual LinkedIn consent/connection are still separate manual steps. No publishing executor is deployed.
 
 ## LinkedIn setup
 1. In the authorized LinkedIn developer app, open **Auth > Authorized redirect URLs** and add exactly:
    https://siagiqpnozynunfeavcv.supabase.co/functions/v1/linkedin-oauth-callback
    No trailing slash. Enable/provision **Sign In with LinkedIn using OpenID Connect** and **Share on LinkedIn**, for the member scopes `openid profile w_member_social`. This is member-only, not a company page grant.
 2. In this Supabase project only, use **Edge Functions > Secrets** to set `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, and `PUBLISHER_TOKEN_KEY_B64` (32 cryptographically random bytes in standard Base64, e.g. `openssl rand -base64 32` on a trusted private machine). Do not paste these values into chat or GitHub. Once connections exist, do not rotate the encryption secret without migration/re-encryption.
-3. Apply the SQL migration `migration.sql`. It creates a single-owner allowlist but deliberately leaves it **empty**. A trusted administrator must verify the owner's actual Supabase Auth user in **Authentication > Users**, ensure the email is confirmed, then enroll only that exact UUID via trusted SQL. Never auto-enroll the first user, accept caller claims, or use user-editable metadata.
+3. The SQL migration was applied; for a fresh approved instance, apply `migration.sql`. It creates a single-owner allowlist but deliberately leaves it **empty**. A trusted administrator must verify the owner's actual Supabase Auth user in **Authentication > Users**, ensure the email is confirmed, then enroll only that exact UUID via trusted SQL. Never auto-enroll the first user, accept caller claims, or use user-editable metadata.
 
 ```sql
 insert into publisher_private.workspace_owner(singleton,owner_id)
@@ -17,7 +20,7 @@ where id = 'REPLACE_WITH_VERIFIED_AUTH_USER_UUID'::uuid and email_confirmed_at i
 
 After enrollment, the authenticated owner calls `publisher_owner_status()` and gets true; other authenticated users get false, and anonymous callers cannot call it. Do not share passwords or access tokens. There is no public sign-up workflow in the publisher foundation.
 
-## Deploy Edge Functions (same project only)
+## Edge Function deployment (already deployed to this project; redeploy instructions)
 For each call to Supabase deploy_edge_function, set:
 - project_id: siagiqpnozynunfeavcv
 - name: linkedin-oauth-start OR linkedin-oauth-callback
@@ -61,6 +64,6 @@ select count(*) as queued_jobs from public.publisher_jobs;
 
 ## Private dashboard route (source-ready, not yet merged)
 
-`publisher.html` is a generic static login shell, not a data file. It calls this exact Supabase Auth and Data API only after sign-in, checks the owner RPC, and stores the session access token in memory only (cleared on sign-out, navigation, or back-forward-cache restoration). Password is posted only to the official project Auth URL. No signup, persisted token, draft content, service key, or OAuth client secret is included. Configure `publisher-config.js` with the *publishable* project's key (modern `sb_publishable_...` preferred, legacy JWT is accepted only with `role: anon`). A blank config leaves sign-in disabled. The authenticated user can create draft titles, add exact text versions for verified connected accounts, inspect immutable digests, approve the exact details into the held queue, and revoke. Video/media upload endpoint and publisher worker are still intentionally absent.
+`publisher.html` is a generic static login shell, not a data file. It calls this exact Supabase Auth and Data API only after sign-in, checks the owner RPC, and stores the session access token in memory only (cleared on sign-out, navigation, or back-forward-cache restoration). Password is posted only to the official project Auth URL. No signup, persisted token, draft content, service key, or OAuth client secret is included. `publisher-config.js` now holds this project's verified *publishable* key (modern `sb_publishable_...`; legacy JWT is accepted only with `role: anon`). A blank or privileged key leaves sign-in disabled. The authenticated user can create draft titles, add exact text versions for verified connected accounts, inspect immutable digests, approve the exact details into the held queue, and revoke. Video/media upload endpoint and publisher worker are still intentionally absent.
 
-After backend isolation and owner enrollment are verified, the route can be opened at `/publisher-supabase/publisher.html` on the existing GitHub Pages origin; the existing homepage and public workspace remain unchanged. Do not publish the static route with a service-role/secret key under any circumstance.
+After the reviewed branch is merged/deployed, open `/publisher-supabase/publisher.html` on the existing GitHub Pages origin or use the clearly labeled «ناشر خصوصی (ورود مالک)» navigation link in both the original hub and shared workspace. The static route exposes only a login shell; all existing pages and stored data remain intact. Owner enrollment remains required before any protected data access. Do not publish the static route with a service-role/secret key under any circumstance.

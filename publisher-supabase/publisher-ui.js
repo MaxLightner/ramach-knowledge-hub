@@ -1,4 +1,4 @@
-import { SUPABASE_PUBLISHABLE_KEY as KEY } from "./publisher-config.js";
+import { SUPABASE_PUBLISHABLE_KEY as KEY } from "./publisher-config.js?v=publisher-20261225-1";
 const URL_BASE="https://siagiqpnozynunfeavcv.supabase.co";
 const $=id=>document.getElementById(id);
 const els={login:$("login"),app:$("app"),loginError:$("login-error"),msg:$("app-message")};
@@ -32,9 +32,10 @@ async function logout(){
  clearPrivate();loginError("");
 }
 async function assertOwner(){
- if(!token)throw new Error("not authenticated");
+ const session=token;if(!session)throw new Error("not authenticated");
  const owner=await api("/rest/v1/rpc/publisher_owner_status",{method:"POST",body:{}});
- if(owner!==true)throw new Error("not owner");
+ if(token!==session)throw new Error("session changed");
+ if(owner!==true){try{await api("/auth/v1/logout?scope=local",{method:"POST"});}catch{}if(token===session)clearPrivate();loginError("دسترسی مالک معتبر نیست؛ دوباره وارد شوید.");throw new Error("not owner");}
 }
 $("login-form").addEventListener("submit",async ev=>{
  ev.preventDefault();if(!configured||busy)return;busy=true;$("login-button").disabled=true;loginError("");
@@ -54,13 +55,13 @@ window.addEventListener("pagehide",clearPrivate);
 window.addEventListener("pageshow",e=>{if(e.persisted)clearPrivate();});
 function table(name,sort){return api("/rest/v1/"+name+"?select=*&order="+sort);}
 async function refresh(){
- await assertOwner();
+ const session=token;await assertOwner();
  const [accounts,drafts,versions,approvals,jobs,revocations]=await Promise.all([
   table("publisher_accounts","connected_at.desc"),table("publisher_drafts","created_at.desc"),table("publisher_versions","created_at.desc"),
   table("publisher_approvals","approved_at.desc"),table("publisher_jobs","created_at.desc"),table("publisher_revocations","revoked_at.desc")
  ]);
  if(![accounts,drafts,versions,approvals,jobs,revocations].every(Array.isArray))throw new Error("invalid result");
- if(!token)throw new Error("session ended");
+ if(!session||token!==session)throw new Error("session ended or changed");
  snapshot={accounts,drafts,versions,approvals,jobs,revocations};render();
 }
 $("refresh").addEventListener("click",async()=>{try{await refresh();message("داده‌ها تازه‌سازی شدند.","success");}catch{message("تازه‌سازی امن ممکن نیست.");}});
