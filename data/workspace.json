@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-29T08:11:48.013Z",
+  "updatedAt": "2026-12-29T08:21:53.132Z",
   "projects": [
     {
       "id": "HUB",
@@ -805,7 +805,7 @@
       "status": "doing",
       "priority": "high",
       "due": "",
-      "notes": "مسیر A: بازسازی از عکس/ویدئو با COLMAP https://github.com/colmap/colmap و Gaussian Splatting با gsplat https://github.com/nerfstudio-project/gsplat یا MapAnything (نسخه Apache برای بررسی تجاری) https://github.com/facebookresearch/map-anything ؛ مسیر B: پلان/PDF و عکس مرجع به مدل هندسی قابل‌ویرایش؛ مسیر C: تور ۳۶۰ درجه به عنوان گزینه سریع و کم‌هزینه، نه معادل 3D کامل. مرجع بازار: https://poly.cam/ و https://matterport.com/ ؛ ابزارهای پیشنهادی تکمیلی برای بررسی Luma AI، KIRI Engine، Cupix، Renovo، Homestyler، Coohom، DUSt3R/MASt3R و Nerfstudio. قیمت، دسترسی از ایران، مجوز تجاری، خروجی مستقل و نیاز GPU باید بررسی شود؛ هیچ خرید یا انتخاب نهایی انجام نشده."
+      "notes": "مسیر A: بازسازی از عکس/ویدئو با COLMAP https://github.com/colmap/colmap و Gaussian Splatting با gsplat https://github.com/nerfstudio-project/gsplat یا MapAnything (نسخه Apache برای بررسی تجاری) https://github.com/facebookresearch/map-anything ؛ مسیر B: پلان/PDF و عکس مرجع به مدل هندسی قابل‌ویرایش؛ مسیر C: تور ۳۶۰ درجه به عنوان گزینه سریع و کم‌هزینه، نه معادل 3D کامل. مرجع بازار: https://poly.cam/ و https://matterport.com/ ؛ ابزارهای پیشنهادی تکمیلی برای بررسی Luma AI، KIRI Engine، Cupix، Renovo، Homestyler، Coohom، DUSt3R/MASt3R و Nerfstudio. قیمت، دسترسی از ایران، مجوز تجاری، خروجی مستقل و نیاز GPU باید بررسی شود؛ هیچ خرید یا انتخاب نهایی انجام نشده.\n۸ دی ۱۴۰۵: مسیر ترکیبی مشخص‌تر شد؛ MapAnything نسخه تجاری Apache-2.0 (https://huggingface.co/facebook/map-anything-apache) مستقیماً از عکس‌های ورودی هندسه و دوربین می‌دهد و demo_colmap.py --apache خروجی COLMAP شامل images، cameras/images/points3D و GLB اختیاری دارد؛ مدل پیش‌فرض CC BY-NC است، نه تجاری. منبع https://github.com/facebookresearch/map-anything#colmap--gsplat-support . برای ظاهر واقعی، Splatfacto مبتنی بر gsplat (تقریب رسمی حدود ۶GB VRAM معمولی و ۱۲GB بزرگ در https://docs.nerf.studio/nerfology/methods/splat)، سپس PlayCanvas/SplatTransform MIT https://github.com/playcanvas/splat-transform برای فشرده‌سازی SOG/LOD و کلاس برخورد collision.glb از voxel؛ با یک نقطه شروع قابل پیمایش و کنترل دستی مبلمان/درگاه. Viewer مستقل روی هاست داخلی طبق https://developer.playcanvas.com/user-manual/supersplat/developers/self-hosting/ قابل میزبانی است؛ بارگذاری تدریجی https://developer.playcanvas.com/user-manual/supersplat/publishing/streaming/ . کالیبراسیون و اندازه واقعی هنوز باید با مرجع فیزیکی آزموده شود؛ GLB برخورد مدل مهندسی قابل ویرایش نیست. در محیط ابری GPU و torch/gsplat/MapAnything نصب نبودند؛ هیچ مدل دانلود یا آزمایش بازسازی اجرا نشد."
     },
     {
       "id": "PROP-03",
@@ -816,7 +816,7 @@
       "status": "todo",
       "priority": "high",
       "due": "",
-      "notes": "با داده دارای اجازه (پلان، چند عکس و ویدئوی هم‌پوشان یک واحد و حداقل یک اندازه مرجع)، دست‌کم دو مسیر را روی ورودی یکسان ارزیابی کنیم. ثبت زمان عکاسی/پردازش/اصلاح دستی، هزینه هر ملک، شباهت و پوشش اتاق‌ها، دقت کنترل‌شده ابعاد، اندازه فایل، عملکرد موبایل و کیفیت حرکت. نمونه قبلی فقط نمایش یک صحنه آماده بود؛ بازسازی از ورودی هنوز اعتبارسنجی نشده. خروجی نامعلوم یا فضای ساخته‌شده توسط AI نباید به عنوان واقعیت ملک نمایش داده شود."
+      "notes": "با داده دارای اجازه (پلان، چند عکس و ویدئوی هم‌پوشان یک واحد و حداقل یک اندازه مرجع)، دست‌کم دو مسیر را روی ورودی یکسان ارزیابی کنیم. ثبت زمان عکاسی/پردازش/اصلاح دستی، هزینه هر ملک، شباهت و پوشش اتاق‌ها، دقت کنترل‌شده ابعاد، اندازه فایل، عملکرد موبایل و کیفیت حرکت. نمونه قبلی فقط نمایش یک صحنه آماده بود؛ بازسازی از ورودی هنوز اعتبارسنجی نشده. خروجی نامعلوم یا فضای ساخته‌شده توسط AI نباید به عنوان واقعیت ملک نمایش داده شود.\nآزمون پیشنهادی کم‌هزینه: ۲۵–۴۰ فریم از یک اتاق مجاز با هم‌پوشانی زیاد و یک اندازه مرجع (مثلاً عرض در)، زاویه‌های متنوع در دور اتاق؛ مسیر A COLMAP→Splatfacto و مسیر B MapAnything Apache→COLMAP export→Splatfacto را با همان فریم‌ها مقایسه کن. زمان پردازش، تعداد فریم ثبت‌شده، خطای اندازه، پوشش/سوراخ‌ها، حجم SOG، زمان اولین تصویر و FPS گوشی، و عبور از درگاه/برخورد را اندازه بگیر. برای آزمون بازتولیدپذیر مستقل، TUM RGB-D freiburg1_room داده RGB+Depth و ground-truth pose دارد (https://webshare.cvg.cit.tum.de/g/rgbd/dataset/؛ مجموعه اصلی مجوز CC BY 3.0 در مقاله سازندگان https://www.cvg.cit.tum.de/_media/spezial/bib/sturm12iros.pdf؛ آرشیو ۰٫۷۳GB، نمونه فریم‌های کمتر استخراج شود). هنوز اجرا نشده؛ برای نمونه واقعی بازار، تصویربرداری یک ملک مجاز ترجیح دارد."
     },
     {
       "id": "PROP-04",
@@ -827,7 +827,7 @@
       "status": "todo",
       "priority": "high",
       "due": "",
-      "notes": "پس از انتخاب مسیر، لینک مستقل برای ملک، دسترسی بدون نصب اپ، گوشی و دسکتاپ، حرکت یا نقاط انتقال بین اتاق‌ها، نمای بالا/پلان در صورت وجود، جزئیات عکس/ملک مجاز و کنترل عملکرد روی اینترنت داخلی. ابزار نمایش splat: https://github.com/playcanvas/supersplat ؛ نمایش مدل هندسی با WebGL. اول انتشار نمونه آزمایشی به شکل خصوصی، سپس ارزیابی بازار. از انتشار اطلاعات شخصی ملک یا فایل مشتری بدون مجوز خودداری شود."
+      "notes": "پس از انتخاب مسیر، لینک مستقل برای ملک، دسترسی بدون نصب اپ، گوشی و دسکتاپ، حرکت یا نقاط انتقال بین اتاق‌ها، نمای بالا/پلان در صورت وجود، جزئیات عکس/ملک مجاز و کنترل عملکرد روی اینترنت داخلی. ابزار نمایش splat: https://github.com/playcanvas/supersplat ؛ نمایش مدل هندسی با WebGL. اول انتشار نمونه آزمایشی به شکل خصوصی، سپس ارزیابی بازار. از انتشار اطلاعات شخصی ملک یا فایل مشتری بدون مجوز خودداری شود.\nمسیر تحویل قابل تست: خروجی PLY→SplatTransform Streamed SOG با LOD و collision.glb→Viewer خودمیزبان؛ آدرس https://developer.playcanvas.com/user-manual/supersplat/developers/self-hosting/ . قابلیت برخورد از voxel برای راه رفتن طبیعی مفید است؛ حدس سطح/راهرو باید با داده واقعی تأیید شود؛ هیچ وابستگی به انتشار عمومی SuperSplat لازم نیست."
     },
     {
       "id": "PROP-05",
